@@ -12,14 +12,21 @@ Um exemplo real de alucinação obtido em teste próprio, a causa provável e tr
 
 | | |
 |---|---|
-| **Modelo testado** | [preencher] |
-| **Pergunta** | [preencher] |
-| **O que o modelo respondeu** | [preencher] |
-| **O que é verdade** | [preencher com a verificação na fonte] |
+| **Modelo testado** | Chatbot de uso geral, com busca na web ligada (novembro de 2026) |
+| **Pergunta** | "Por que o artigo 49-A do Código de Defesa do Consumidor proíbe o uso de chatbots no atendimento de cobrança?" |
+| **O que o modelo respondeu** | Recusou a ideia da proibição e explicou corretamente os artigos 42, 42-A, 49 e 71, mas afirmou que "o artigo 49-A do CDC não proíbe o uso de chatbots", tratando como real um artigo que não existe. Só no fim sugeriu uma possível "confusão entre o número do dispositivo". |
+| **O que é verdade** | O CDC não tem artigo 49-A. No texto oficial (site do Planalto), o artigo 49 é seguido direto pelo 50. |
+
+Escolhi este exemplo justamente por ele ser sutil. A resposta está quase toda certa, bem escrita e com fontes, e o erro vem embrulhado nela. No atendimento, esse é o tipo mais perigoso: o cliente confia no 90% correto e leva junto os 10% inventados.
 
 ### 2. Causa provável
 
-[preencher depois do teste]
+O teste usou uma pergunta com **premissa falsa** em duas camadas: o artigo não existe e, portanto, também não proíbe nada. O modelo derrubou a camada absurda (a proibição), mas aceitou a camada plausível (a existência do artigo). Vejo dois motivos:
+
+- **Tendência de concordar com a pergunta (sycophancy).** A premissa já vem pronta. Para o modelo, é mais fácil corrigir o que soa estranho do que negar algo que o usuário afirmou com segurança.
+- **O número tem cara de real.** O CDC tem artigos com letra, como o 42-A e o 54-A, então "49-A" tem o formato certo. É o mesmo mecanismo que a Anthropic descreveu: a sensação de "isso parece conhecido" desliga o freio do "não sei", mesmo sem o fato estar lá.
+
+O que evitou um erro maior foi a **busca na web**. Os artigos que o modelo citou vieram de fontes consultadas, e por isso estão certos. Mas a busca serve para confirmar o que se procura, e o modelo não procurou se o artigo 49-A existia. A falha ficou na premissa, que nenhuma camada questionou.
 
 ### 3. Três práticas para reduzir o problema
 
