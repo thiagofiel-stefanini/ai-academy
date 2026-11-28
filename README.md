@@ -16,6 +16,10 @@ Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, co
 | 08 | Engenharia de prompt | [Ver entrega](08-engenharia-de-prompt/) | Concluída |
 | 09 | Engenharia de contexto | [Ver entrega](09-engenharia-de-contexto/) | Concluída |
 | 10 | Embeddings e bancos vetoriais | [Ver entrega](10-embeddings-e-bancos-vetoriais/) | Concluída |
+| 11 | RAG (Retrieval-Augmented Generation) | [Ver entrega](11-rag-retrieval-augmented-generation/) | Concluída |
+| 12 | Fine-tuning | [Ver entrega](12-fine-tuning/) | Concluída |
+| 13 | Alucinações | [Ver entrega](13-alucinacoes/) | Concluída |
+| 14 | Guardrails | [Ver entrega](14-guardrails/) | Concluída |
 
 ## Organização
 
