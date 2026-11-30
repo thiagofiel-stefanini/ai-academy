@@ -20,6 +20,7 @@ Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, co
 | 12 | Fine-tuning | [Ver entrega](12-fine-tuning/) | Concluída |
 | 13 | Alucinações | [Ver entrega](13-alucinacoes/) | Concluída |
 | 14 | Guardrails | [Ver entrega](14-guardrails/) | Concluída |
+| 15 | Agentes de IA e MCP | [Ver entrega](15-agentes-de-ia-e-mcp/) | Concluída |
 
 ## Organização
 
