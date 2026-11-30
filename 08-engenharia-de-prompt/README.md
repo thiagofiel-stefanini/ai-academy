@@ -174,7 +174,80 @@ Prompt não se avalia "no olho" com um exemplo só. O processo profissional:
 
 É exatamente o trabalho de avaliação de prompts e conversas de um time de IA aplicada.
 
-### 7. Vocabulário
+### 7. Um eval de verdade, em Python
+
+A seção 6 descreve o processo; aqui está a menor versão possível dele, rodando sobre as **três respostas reais da entrega**. A pergunta do teste é a que um sistema faria: "consigo ler a categoria e a prioridade sem um humano?".
+
+```python
+"""Mini eval: o código consegue ler a resposta de cada técnica?
+As três respostas são as obtidas na entrega (geradas com o Claude)."""
+import re
+
+CATEGORIAS = {"Segunda via", "Pagamento não identificado", "Cancelamento", "Reclamação", "Outros"}
+PRIORIDADES = {"Baixa", "Média", "Alta"}
+ESPERADO = ("Pagamento não identificado", "Alta")
+
+respostas = {
+    "zero-shot": (
+        'A mensagem se encaixa melhor na categoria "Pagamento não identificado", já que o cliente\n'
+        "afirma ter pago a fatura, mas o sistema não reconheceu o pagamento. A prioridade é Alta,\n"
+        "porque há cobrança de juros e o cliente ameaça cancelar o serviço."
+    ),
+    # no few-shot o prompt termina em "Categoria:", então a resposta continua essa linha
+    "few-shot": "Categoria: " + "Pagamento não identificado | Prioridade: Alta",
+    "chain of thought": (
+        "<raciocinio>\n"
+        "1. O problema principal é um pagamento feito por Pix que não foi reconhecido: a fatura segue em aberto e gerou juros.\n"
+        "2. Há uma ameaça de cancelamento, mas ela é consequência do problema, não o pedido principal.\n"
+        "3. Se o pagamento for identificado, a cobrança de juros e a ameaça de cancelamento deixam de existir.\n"
+        '   Por isso a categoria certa é "Pagamento não identificado", e não "Cancelamento" nem "Reclamação".\n'
+        "4. Há prejuízo financeiro (juros), prazo curto (até amanhã) e risco de perder o cliente: prioridade Alta.\n"
+        "</raciocinio>\n"
+        "Categoria: Pagamento não identificado | Prioridade: Alta"
+    ),
+}
+
+PADRAO = re.compile(r"^Categoria:\s*(.+?)\s*\|\s*Prioridade:\s*(\w+)\s*$", re.MULTILINE)
+
+
+def ler(texto: str):
+    """Lê só a linha no formato combinado. Se não houver, devolve None."""
+    achou = PADRAO.search(texto)
+    if not achou:
+        return None
+    cat, prio = achou.group(1), achou.group(2)
+    if cat not in CATEGORIAS or prio not in PRIORIDADES:
+        return None
+    return cat, prio
+
+
+print(f"{'Técnica':<18}{'Formato válido':<16}{'Acertou':<9}Caracteres")
+for tecnica, texto in respostas.items():
+    lido = ler(texto)
+    formato = "sim" if lido else "não"
+    acerto = "sim" if lido == ESPERADO else "-"
+    print(f"{tecnica:<18}{formato:<16}{acerto:<9}{len(texto)}")
+```
+
+Saída:
+
+```
+Técnica           Formato válido  Acertou  Caracteres
+zero-shot         não             -        244
+few-shot          sim             sim      56
+chain of thought  sim             sim      604
+```
+
+O resultado conta uma história diferente da tabela comparativa da entrega. Lida por uma pessoa, a resposta zero-shot está certa. Lida por código, ela **reprova**: não existe a linha "Categoria: ... | Prioridade: ...", então o sistema não sabe o que fazer com ela. Num eval automático, isso conta como erro, e com razão: em produção, uma resposta certa que ninguém consegue ler vira um atendimento parado.
+
+Duas lições práticas:
+
+- **Formato válido é métrica, não detalhe.** Ele entra no eval ao lado do acerto, como na seção 6.
+- **O chain of thought custa cerca de 10 vezes mais caracteres que o few-shot** para chegar à mesma resposta neste caso. Por isso a recomendação da entrega: few-shot no fluxo do dia a dia e CoT só para os casos de baixa confiança.
+
+Para virar um eval completo, basta trocar o dicionário `respostas` por uma chamada ao modelo para cada caso de um conjunto de teste, e guardar o resultado por versão do prompt.
+
+### 8. Vocabulário
 
 | Termo | Significado |
 |---|---|

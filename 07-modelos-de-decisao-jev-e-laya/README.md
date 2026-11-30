@@ -155,19 +155,110 @@ Resumo: **Jev** para começar rápido e com mais precisão; **Laya** quando os d
 4. **Fixe a versão** do modelo (ex.: `jev-1.13.0`, não `jev-latest`) para o comportamento não mudar sem aviso.
 5. Monitore a taxa de acerto e a distribuição das probabilidades ao longo do tempo.
 
-### 8. Vocabulário para reunião
+### 8. Na prática, em Python: do JSON à ação e o teste de calibração
+
+As boas práticas 3 e 5 (limites e monitoramento) ficam mais claras em código. O script abaixo faz duas coisas: transforma a resposta tipada da seção 3 numa ação, com a regra de negócio no código, e testa a calibração de dois modelos **simulados** (os dados são gerados aleatoriamente, não vêm do Jev nem do Laya). Rodei o script e a saída é a real.
+
+```python
+"""Modelo de decisão na prática: (1) transformar a resposta tipada em ação e
+(2) testar se a confiança do modelo é calibrada."""
+import random
+
+# ---------- 1. Do JSON à ação: a regra de negócio fica no código ----------
+resposta = {  # a resposta ilustrativa da seção 3
+    "intencao":   {"choice": "pagamento", "confidence": 0.81},
+    "frustracao": {"score": 1.4, "confidence": 0.77},
+    "urgente":    {"noul": 0.97},
+}
+
+LIMITE_CONFIANCA = 0.70   # abaixo disso, não age sozinho
+LIMITE_URGENCIA = 0.80
+
+
+def decidir(r: dict) -> str:
+    if r["intencao"]["confidence"] < LIMITE_CONFIANCA:
+        return "escalar para LLM ou humano (confiança baixa)"
+    fila = {"segunda_via": "autoatendimento", "pagamento": "financeiro",
+            "cancelamento": "retenção"}[r["intencao"]["choice"]]
+    if r["urgente"]["noul"] >= LIMITE_URGENCIA or r["frustracao"]["score"] >= 1.5:
+        return f"fila {fila}, prioridade alta"
+    return f"fila {fila}, prioridade normal"
+
+
+print("Ação:", decidir(resposta))
+resposta["intencao"]["confidence"] = 0.55
+print("Ação com confiança 0,55:", decidir(resposta))
+
+# ---------- 2. Teste de calibração com dados simulados ----------
+# Dois modelos hipotéticos dizem a mesma confiança, mas um acerta de acordo
+# com o que diz e o outro é "convencido" (acerta 15 pontos a menos).
+random.seed(42)
+
+
+def simular(n: int, penalidade: float):
+    casos = []
+    for _ in range(n):
+        conf = random.uniform(0.5, 1.0)
+        acertou = random.random() < max(0.0, conf - penalidade)
+        casos.append((conf, acertou))
+    return casos
+
+
+def tabela_e_ece(casos, faixas=((0.5, 0.7), (0.7, 0.9), (0.9, 1.0))):
+    ece = 0.0
+    linhas = []
+    for a, b in faixas:
+        grupo = [(c, ok) for c, ok in casos if a <= c < b or (b == 1.0 and c == 1.0)]
+        conf_media = sum(c for c, _ in grupo) / len(grupo)
+        acerto = sum(ok for _, ok in grupo) / len(grupo)
+        ece += len(grupo) / len(casos) * abs(conf_media - acerto)
+        linhas.append(f"  {a:.1f}-{b:.1f}: diz {conf_media:.0%}, acerta {acerto:.0%}")
+    return linhas, ece
+
+
+for nome, pen in (("calibrado", 0.0), ("convencido", 0.15)):
+    linhas, ece = tabela_e_ece(simular(5000, pen))
+    print(f"\nModelo {nome}  (ECE = {ece:.3f})")
+    print("\n".join(linhas))
+```
+
+Saída:
+
+```
+Ação: fila financeiro, prioridade alta
+Ação com confiança 0,55: escalar para LLM ou humano (confiança baixa)
+
+Modelo calibrado  (ECE = 0.005)
+  0.5-0.7: diz 60%, acerta 59%
+  0.7-0.9: diz 80%, acerta 80%
+  0.9-1.0: diz 95%, acerta 94%
+
+Modelo convencido  (ECE = 0.161)
+  0.5-0.7: diz 60%, acerta 43%
+  0.7-0.9: diz 80%, acerta 63%
+  0.9-1.0: diz 95%, acerta 83%
+```
+
+O que a saída mostra:
+
+- **A mesma resposta muda de destino só pela confiança.** Com 0,81 o código age sozinho; com 0,55 escala. O modelo nunca decide a fila: quem decide é o dicionário no código, que o time de negócio consegue ler e auditar.
+- **Dois modelos que "dizem" a mesma confiança podem valer coisas muito diferentes.** O convencido diz 95% e acerta 83%. Se o limite de 0,70 tivesse sido escolhido com base no que ele diz, muita decisão errada passaria sem escalar.
+- **ECE** (*Expected Calibration Error*) resume a tabela num número: a distância média entre o que o modelo diz e o que ele acerta, ponderada pelo tamanho de cada faixa. Perto de zero é bom. É esse o teste da boa prática 2, feito com 100 ou mais exemplos reais rotulados no lugar dos simulados.
+
+### 9. Vocabulário para reunião
 
 | Termo | Significado |
 |-------|-------------|
 | Typed output / saída tipada | Resposta com formato garantido (opção, número ou probabilidade) |
 | Calibration / calibração | Quanto as probabilidades batem com a realidade |
+| ECE (*Expected Calibration Error*) | Distância média entre a confiança declarada e o acerto real |
 | Threshold / limiar | Valor de corte a partir do qual o sistema age |
 | Routing / roteamento | Decidir para onde vai a mensagem (fluxo, modelo ou humano) |
 | Reranking | Reordenar resultados de busca por relevância |
 | Human in the loop | Humano entra quando o modelo não tem confiança suficiente |
 | Escalation / transbordo | Passar o caso para um nível acima (LLM mais forte ou atendente) |
 
-### 9. Conexão com um projeto real: o score de prioridade do UrbanIQ
+### 10. Conexão com um projeto real: o score de prioridade do UrbanIQ
 
 No [UrbanIQ](https://github.com/Ant4rez/UrbanIq), cada chamado urbano recebe um **score de prioridade de 0 a 100**, calculado por uma fórmula ponderada (risco, tempo em aberto, reiterações e um bônus de equidade para territórios que pedem pouco), e o sistema usa esse número para priorizar o atendimento.
 
@@ -188,3 +279,4 @@ No [UrbanIQ](https://github.com/Ant4rez/UrbanIq), cada chamado urbano recebe um 
 - [Laya vs. TypeSafe Jev (Laya Studio)](https://laya.studio/blog/laya-vs-typesafe-jev-choosing-your-system-1-decision-model)
 - [Laya: The Open-Source Jev Alternative, Benchmarked Honestly (Flowtivity)](https://flowtivity.ai/blog/laya-open-source-jev-alternative/)
 - [Type-Safe Is Not Error-Free (arXiv)](https://arxiv.org/pdf/2609.26758)
+- [Guo et al. (2017): On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599)

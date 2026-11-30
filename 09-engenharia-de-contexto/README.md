@@ -98,7 +98,94 @@ Pontos de atenção na montagem:
 - **Tokens por chamada** (custo) e **latência**.
 - **Taxa de escalonamento para humano** e satisfação do cliente.
 
-### 8. Vocabulário
+### 8. Montar o contexto com orçamento, em Python
+
+O script abaixo é a versão mínima do diagrama da seção 4: blocos obrigatórios entram sempre, o histórico antigo vira resumo e os documentos do RAG entram por ordem de relevância até o orçamento acabar. O orçamento é pequeno de propósito, para o corte aparecer. A contagem de tokens é uma aproximação (cerca de 4 caracteres por token) e o resumo é fixo, para o exemplo rodar sem chamar nenhum modelo.
+
+```python
+"""Montar o contexto de um assistente dentro de um orçamento de tokens.
+Blocos obrigatórios entram sempre; o resto entra por prioridade até o limite;
+o histórico antigo vira resumo em vez de ser cortado."""
+
+
+def tokens(texto: str) -> int:
+    return max(1, len(texto) // 4)  # aproximação: ~4 caracteres por token
+
+
+ORCAMENTO = 170  # bem pequeno de propósito, para ver o corte acontecer
+
+instrucoes = ("Você é o assistente de atendimento. Responda em até 3 frases, sem prometer "
+              "prazos que não estejam nos dados. Se não souber, transfira para um humano.")
+cliente = "Cliente: Ana, plano Fibra 500. Fatura de novembro: em aberto. Pix de 22/11 não identificado."
+documentos = [  # já ordenados pelo RAG, do mais relevante ao menos
+    ("politica_pix", "Pagamentos por Pix podem levar até 1 dia útil para baixa. Se passar disso, abrir chamado financeiro e suspender juros."),
+    ("politica_juros", "Juros de atraso são estornados quando o atraso foi causado por falha na identificação do pagamento."),
+    ("politica_cancelamento", "Cancelamento sem multa só após 12 meses de contrato. Antes disso, multa proporcional."),
+]
+historico = [
+    "Cliente: oi", "Assistente: Olá! Como posso ajudar?",
+    "Cliente: minha internet caiu ontem", "Assistente: Reiniciei seu modem remotamente, voltou?",
+    "Cliente: voltou sim, obrigada", "Assistente: Ótimo! Algo mais?",
+    "Cliente: paguei a fatura por Pix e ainda aparece em aberto",
+]
+pergunta = "Cliente: e hoje chegou cobrança com juros, vou cancelar tudo!"
+RECENTES = 2  # últimas mensagens que entram completas
+
+
+def resumir(mensagens):
+    # Em produção, um LLM faria esse resumo. Aqui é fixo, para o exemplo rodar sem API.
+    return "Resumo: internet caiu ontem e foi resolvida reiniciando o modem."
+
+
+def montar(orcamento: int):
+    blocos = [("instrucoes", instrucoes), ("cliente", cliente)]
+    antigas, recentes = historico[:-RECENTES], historico[-RECENTES:]
+    blocos.append(("historico", resumir(antigas) + "\n" + "\n".join(recentes)))
+    blocos.append(("pergunta", pergunta))
+    usado = sum(tokens(t) for _, t in blocos)
+    fora = []
+    for nome, texto in documentos:          # opcionais, por relevância
+        if usado + tokens(texto) <= orcamento:
+            blocos.insert(-1, (f"documento:{nome}", texto))  # documentos antes da pergunta
+            usado += tokens(texto)
+        else:
+            fora.append(nome)
+    return blocos, usado, fora
+
+
+blocos, usado, fora = montar(ORCAMENTO)
+sem_curadoria = tokens(instrucoes + cliente + pergunta) + sum(tokens(t) for t in historico) \
+    + sum(tokens(t) for _, t in documentos)
+print(f"Sem curadoria: {sem_curadoria} tokens (estoura o orçamento de {ORCAMENTO})")
+print(f"Com curadoria: {usado} tokens\n")
+for nome, texto in blocos:
+    print(f"<{nome}> {tokens(texto)} tokens")
+print("\nFicou de fora:", ", ".join(fora) or "nada")
+```
+
+Saída:
+
+```
+Sem curadoria: 208 tokens (estoura o orçamento de 170)
+Com curadoria: 166 tokens
+
+<instrucoes> 37 tokens
+<cliente> 23 tokens
+<historico> 38 tokens
+<documento:politica_pix> 29 tokens
+<documento:politica_juros> 24 tokens
+<pergunta> 15 tokens
+
+Ficou de fora: politica_cancelamento
+```
+
+O que vale observar:
+
+- **O histórico não foi cortado, foi resumido.** As cinco mensagens antigas viraram uma linha e as duas últimas entraram completas. É a *compaction* da seção 5 em miniatura.
+- **O documento de cancelamento ficou de fora**, porque era o menos relevante na ordem do RAG. Aqui aparece a decisão difícil da engenharia de contexto: o cliente ameaçou cancelar, então talvez esse trecho fosse útil. A solução não é aumentar o orçamento "para garantir", e sim medir com casos reais (seção 7) se a resposta piora sem ele.
+- **A pergunta fica sempre por último**, depois dos documentos, como recomendado na seção 4.
+
+### 9. Vocabulário
 
 | Termo | Significado |
 |---|---|
