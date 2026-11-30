@@ -198,6 +198,64 @@ O que vale observar:
 | Groundedness | Quanto a resposta se apoia nas fontes fornecidas |
 | Subagent | Agente auxiliar com contexto próprio, que devolve um resumo |
 
+### Teste seu entendimento
+
+Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+**1. Qual frase resume a diferença entre engenharia de prompt e engenharia de contexto?**
+
+- A) Contexto é só o histórico da conversa
+- B) Prompt é para LLM e contexto é para SLM
+- C) São a mesma coisa com nomes diferentes
+- D) Prompt cuida de como pedir; contexto cuida de tudo o que o modelo enxerga quando você pede
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: D.** A engenharia de contexto inclui o prompt, mas também documentos, histórico, ferramentas, resultados e memória, remontados a cada chamada.
+
+- **A)** O histórico é só um dos blocos. Documentos, dados do cliente e ferramentas também entram.
+- **B)** As duas valem para qualquer modelo de linguagem.
+- **C)** A engenharia de prompt é uma parte da engenharia de contexto, não um sinônimo.
+
+</details>
+
+**2. No script da seção 8, o histórico antigo virou um resumo em vez de ser cortado. Por quê?**
+
+- A) Para manter o que importa da conversa ocupando bem menos espaço
+- B) Porque o modelo não lê mensagens antigas
+- C) Porque resumo custa zero tokens
+- D) Para esconder o histórico do cliente
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: A.** É a compaction: as mensagens antigas viram uma linha que preserva o essencial, e as recentes entram completas.
+
+- **B)** O modelo lê tudo o que estiver na janela. O problema é o espaço e a diluição da atenção.
+- **C)** O resumo também ocupa tokens, só que bem menos que as mensagens originais.
+- **D)** O objetivo é eficiência, não esconder nada. O resumo continua no contexto.
+
+</details>
+
+**3. Por que "mais contexto" nem sempre gera respostas melhores?**
+
+- A) Porque o contexto só aceita texto em inglês
+- B) Porque, com muito contexto, o modelo perde precisão para achar o que importa, e o custo cresce a cada rodada
+- C) Porque o modelo ignora tudo depois de 1.000 tokens
+- D) Porque documentos sempre contêm prompt injection
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: B.** Context rot e lost in the middle mostram que a atenção se dilui. Além disso, tudo é reenviado a cada chamada.
+
+- **A)** O contexto aceita qualquer idioma.
+- **C)** Não existe esse limite fixo. A perda é gradual e acontece bem antes do fim da janela.
+- **D)** Injection é um risco, mas não está em todo documento e não explica a perda de qualidade em geral.
+
+</details>
+
 ### Fontes
 
 - [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
@@ -205,3 +263,7 @@ O que vale observar:
 - [Chroma: Context Rot](https://research.trychroma.com/context-rot)
 - [Liu et al. (2024): Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
 - [Beer and Code: O que é um LLM (seção sobre janela de contexto)](https://blog.beerandcode.com.br/noticias/o-que-e-um-llm-explicacao-para-quem-vai-construir)
+
+---
+
+[← 08 · Engenharia de prompt](../08-engenharia-de-prompt/) · [Índice da trilha](../) · [10 · Embeddings e bancos vetoriais →](../10-embeddings-e-bancos-vetoriais/)

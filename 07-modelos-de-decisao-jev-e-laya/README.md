@@ -272,6 +272,64 @@ No [UrbanIQ](https://github.com/Ant4rez/UrbanIq), cada chamado urbano recebe um 
 
 **A parte interessante é que eles se completam.** Um modelo de decisão poderia ler a descrição livre do chamado ("tem um fio caído na frente da escola") e extrair o que a fórmula precisa: o nível de risco (Score), se é reiteração de outro chamado (Noul) e a subcategoria certa (Choice). A fórmula do UrbanIQ continuaria fazendo a conta no código. É exatamente a boa prática do Jev: **o modelo julga, a matemática fica no código.**
 
+### Teste seu entendimento
+
+Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+**1. Qual é a principal vantagem de um modelo de decisão sobre um LLM para classificar 100 mil mensagens por dia?**
+
+- A) Ele devolve uma resposta tipada, com probabilidade, rápido e sem texto para interpretar
+- B) Ele escreve respostas mais naturais
+- C) Ele não precisa de nenhum critério
+- D) Ele nunca erra
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: A.** A resposta é sempre uma das opções definidas, com probabilidade e confiança. Isso elimina o parsing frágil e reduz custo e latência.
+
+- **B)** Modelo de decisão não gera texto. Para escrever, usa-se um LLM.
+- **C)** Ele responde exatamente o que foi perguntado, então critérios claros são ainda mais importantes.
+- **D)** "Não alucina" não é "não erra": ele pode escolher a opção errada.
+
+</details>
+
+**2. No teste de calibração da seção 8, o modelo "convencido" diz 95% e acerta 83%. Qual o risco disso?**
+
+- A) Nenhum, porque 83% ainda é alto
+- B) O ECE ficar negativo
+- C) Decisões erradas passarem sem escalar, porque o limite foi escolhido com base numa confiança inflada
+- D) O modelo ficar mais lento
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: C.** Se a confiança declarada é maior que a real, o limite de 0,70 deixa passar casos que deveriam ir para um humano ou um LLM.
+
+- **A)** O problema não é o acerto absoluto, é a distância entre o que o modelo diz e o que ele acerta.
+- **B)** O ECE é uma média de distâncias absolutas, então nunca é negativo.
+- **D)** Calibração não tem relação com velocidade.
+
+</details>
+
+**3. Onde deve ficar a regra "mensagem de pagamento com urgência vai para a fila do financeiro com prioridade alta"?**
+
+- A) No treinamento do modelo
+- B) No código que recebe a resposta tipada
+- C) Na descrição de cada opção (criteria)
+- D) Dentro do prompt do modelo de decisão
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: B.** O modelo julga e o código age. Assim a regra é auditável, versionada e muda sem retreinar nada.
+
+- **A)** Treinar a regra no modelo exigiria retreino a cada mudança de política.
+- **C)** Os criteria descrevem as opções para o modelo escolher bem. A ação tomada depois é decisão do sistema.
+- **D)** Colocar regra de negócio no modelo a torna difícil de auditar e de mudar.
+
+</details>
+
 ### Fontes
 
 - [InfoQ: TypeSafe AI Releases Jev](https://www.infoq.com/news/2026/10/typesafe-ai-jev-released/)
@@ -280,3 +338,7 @@ No [UrbanIQ](https://github.com/Ant4rez/UrbanIq), cada chamado urbano recebe um 
 - [Laya: The Open-Source Jev Alternative, Benchmarked Honestly (Flowtivity)](https://flowtivity.ai/blog/laya-open-source-jev-alternative/)
 - [Type-Safe Is Not Error-Free (arXiv)](https://arxiv.org/pdf/2609.26758)
 - [Guo et al. (2017): On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599)
+
+---
+
+[← 06 · SLM (Small Language Models)](../06-slm-small-language-models/) · [Índice da trilha](../) · [08 · Engenharia de prompt →](../08-engenharia-de-prompt/)

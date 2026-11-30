@@ -172,6 +172,64 @@ E os tokens de entrada **acumulam** a cada mensagem, porque o histórico é reen
 | Cache de prompt (*prompt caching*) | Reaproveitar a parte repetida do prompt para pagar e esperar menos |
 | Compaction | Resumir o histórico antigo para liberar espaço na janela |
 
+### Teste seu entendimento
+
+Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+**1. Por que a mesma frase costuma gastar mais tokens em português do que em inglês?**
+
+- A) Porque os acentos são cobrados à parte
+- B) Porque o português tem mais palavras por frase
+- C) Porque os tokenizers foram treinados com mais texto em inglês e quebram o português em mais pedaços
+- D) Porque o modelo traduz para o inglês antes de responder
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: C.** O vocabulário de tokens é montado a partir dos textos de treino, que são majoritariamente em inglês. Palavras em português viram mais pedaços.
+
+- **A)** Não existe cobrança separada para acentos. Eles só influenciam como a palavra é quebrada.
+- **B)** A diferença aparece até em frases com o mesmo número de palavras. O motivo é o tokenizer, não a gramática.
+- **D)** O modelo não faz uma tradução interna obrigatória. O texto é tokenizado diretamente.
+
+</details>
+
+**2. Num atendimento longo, o bot "esquece" o número do pedido informado no começo. Qual é a correção mais robusta?**
+
+- A) Trocar por um modelo com janela infinita
+- B) Guardar o número fora do modelo (num banco) e reenviá-lo no contexto quando for necessário
+- C) Aumentar a temperatura
+- D) Pedir ao cliente para repetir o número a cada mensagem
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: B.** O modelo só enxerga o que está na janela. Dados importantes devem ficar fora dele e voltar ao contexto quando precisar.
+
+- **A)** Não existe janela infinita, e janelas enormes ficam mais caras e mais sujeitas a perder detalhes no meio.
+- **C)** Temperatura muda a variedade da resposta, não o que cabe na janela.
+- **D)** Resolve à custa do cliente e piora a experiência. O problema é do sistema.
+
+</details>
+
+**3. Com temperatura 0,2, o exemplo da seção 4 deu 95% de chance para "enviado". O que acontece ao subir para 1,5?**
+
+- A) As probabilidades ficam mais espalhadas e outras palavras ganham chance
+- B) A resposta fica mais correta
+- C) O modelo passa a responder mais rápido
+- D) "enviado" passa a ter 100%
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: A.** A temperatura divide as notas antes do softmax. Valores altos achatam a distribuição: "enviado" caiu para 36% e as outras opções subiram.
+
+- **B)** Mais variedade também significa mais chance de escolher um token ruim. Não há ganho de correção.
+- **C)** A temperatura não muda a velocidade de geração.
+- **D)** Isso acontece quando a temperatura se aproxima de zero, não quando sobe.
+
+</details>
+
 ### Fontes
 
 - [Petrov et al. (2023): Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425)
@@ -180,3 +238,7 @@ E os tokens de entrada **acumulam** a cada mensagem, porque o histórico é reen
 - [Anthropic: Context windows (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Anthropic: Token counting (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/token-counting)
 - [OpenAI: tiktoken](https://github.com/openai/tiktoken)
+
+---
+
+[← 04 · LLM: o que é e como funciona](../04-llm-o-que-e-e-como-funciona/) · [Índice da trilha](../) · [06 · SLM (Small Language Models) →](../06-slm-small-language-models/)

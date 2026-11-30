@@ -130,6 +130,64 @@ O padrão mais usado em produção:
 | Busca híbrida | Combinação de palavra-chave (BM25) com busca vetorial |
 | Reranking | Reordenar os candidatos com um modelo mais preciso |
 
+### Teste seu entendimento
+
+Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+**1. Por que a busca semântica encontrou "Erro ao quitar a fatura pelo Pix" para a pergunta "não consigo pagar minha conta"?**
+
+- A) Porque os embeddings das duas frases ficam próximos no espaço de significados
+- B) Porque a frase é a mais recente da base
+- C) Porque o banco vetorial corrige erros de digitação
+- D) Porque as duas frases têm as mesmas palavras
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: A.** O modelo de embedding aprendeu que pagar/quitar e conta/fatura têm sentido parecido, então os vetores ficam perto.
+
+- **B)** A data não entrou no cálculo de similaridade.
+- **C)** Não havia erro de digitação. A diferença era de vocabulário.
+- **D)** É o oposto: elas quase não compartilham palavras. Por isso a busca por palavra-chave errou.
+
+</details>
+
+**2. O time trocou o modelo de embedding. O que precisa ser feito com os vetores antigos?**
+
+- A) Só normalizar os vetores antigos
+- B) Converter os vetores antigos com uma fórmula
+- C) Nada, os vetores são universais
+- D) Gerar todos de novo com o novo modelo
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: D.** Cada modelo cria seu próprio espaço vetorial. Vetores de modelos diferentes não são comparáveis.
+
+- **A)** Normalizar só muda o tamanho do vetor, não o espaço em que ele foi criado.
+- **B)** Não há fórmula simples de conversão entre modelos diferentes.
+- **C)** Não existe espaço universal. As coordenadas de um modelo não fazem sentido no outro.
+
+</details>
+
+**3. Para buscar o protocolo "INC-0420", qual abordagem tende a funcionar melhor?**
+
+- A) Usar similaridade euclidiana
+- B) Só busca semântica
+- C) Busca por palavra-chave (ou busca híbrida)
+- D) Aumentar a dimensão do embedding
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: C.** Códigos e números exatos são o ponto fraco dos embeddings. Por isso a busca híbrida combina palavra-chave e vetores.
+
+- **A)** Trocar a métrica de distância não muda o problema de representar um código exato.
+- **B)** O embedding pode aproximar códigos parecidos, mas diferentes, e trazer o protocolo errado.
+- **D)** Mais dimensões não resolvem a falta de sentido de um código.
+
+</details>
+
 ### Fontes
 
 - [Sentence Transformers: documentação](https://www.sbert.net/)
@@ -137,3 +195,7 @@ O padrão mais usado em produção:
 - [Malkov e Yashunin (2016): HNSW, Efficient and robust approximate nearest neighbor search](https://arxiv.org/abs/1603.09320)
 - [Reimers e Gurevych (2019): Sentence-BERT](https://arxiv.org/abs/1908.10084)
 - [Anthropic: Contextual Retrieval (busca híbrida e reranking em RAG)](https://www.anthropic.com/news/contextual-retrieval)
+
+---
+
+[← 09 · Engenharia de contexto](../09-engenharia-de-contexto/) · [Índice da trilha](../) · [11 · RAG (Retrieval-Augmented Generation) →](../11-rag-retrieval-augmented-generation/)

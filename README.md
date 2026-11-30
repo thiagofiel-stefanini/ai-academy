@@ -2,6 +2,10 @@
 
 Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, colaboração com Git e fundamentos de Inteligência Artificial.
 
+## Mapa da trilha
+
+![Mapa da trilha: quinze atividades em seis blocos](mapa-da-trilha.png)
+
 ## Atividades
 
 | # | Atividade | Entrega | Status |
@@ -24,4 +28,4 @@ Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, co
 
 ## Organização
 
-Cada atividade tem a própria pasta, numerada na ordem da trilha, com um `README.md` explicando a entrega e os arquivos produzidos.
+Cada atividade tem a própria pasta, numerada na ordem da trilha, com um `README.md` explicando a entrega e os arquivos produzidos. A partir da atividade 03, cada README traz também um material de estudo, com diagramas, exemplos em Python, um teste de entendimento com respostas comentadas e links para navegar entre as atividades.

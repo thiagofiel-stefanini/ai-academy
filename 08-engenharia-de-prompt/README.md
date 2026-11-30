@@ -259,6 +259,64 @@ Para virar um eval completo, basta trocar o dicionário `respostas` por uma cham
 | Eval | Teste sistemático da qualidade das respostas |
 | Prompt injection | Texto malicioso que tenta sobrescrever as instruções do sistema |
 
+### Teste seu entendimento
+
+Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+**1. No eval da seção 7, a resposta zero-shot estava certa, mas reprovou. Por quê?**
+
+- A) Porque ficou longa demais
+- B) Porque usou chain of thought sem pedir
+- C) Porque não seguiu o formato que o código consegue ler
+- D) Porque escolheu a categoria errada
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: C.** Sem a linha "Categoria: ... | Prioridade: ...", o sistema não consegue extrair a resposta. Em produção, isso vira um atendimento parado.
+
+- **A)** O tamanho não foi critério de reprovação no teste. O que faltou foi o formato.
+- **B)** A resposta zero-shot não tinha raciocínio em etapas, só um texto corrido.
+- **D)** A categoria estava certa: "Pagamento não identificado".
+
+</details>
+
+**2. Qual cuidado é essencial ao montar exemplos para few-shot?**
+
+- A) Usar só exemplos da categoria mais comum
+- B) Mudar o formato a cada exemplo para o modelo aprender a flexibilidade
+- C) Variar os exemplos, cobrir as categorias e manter o mesmo formato em todos
+- D) Usar o máximo de exemplos possível
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: C.** O modelo aprende o critério e o formato vendo os exemplos. Exemplos desequilibrados ou com formatos diferentes ensinam vieses e inconsistência.
+
+- **A)** Se quase todos os exemplos forem de uma categoria, o modelo tende a responder sempre essa categoria.
+- **B)** Formatos diferentes fazem o modelo misturar padrões e quebram a leitura por código.
+- **D)** Mais exemplos aumentam custo e latência. De 3 a 5 bem escolhidos costumam bastar.
+
+</details>
+
+**3. Quando o chain of thought vale o custo extra?**
+
+- A) Em todas as mensagens, por segurança
+- B) Só em modelos de raciocínio
+- C) Nunca, porque o few-shot sempre resolve
+- D) Em casos ambíguos, de baixa confiança ou que precisam de auditoria
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: D.** Neste exemplo, o CoT usou cerca de 10 vezes mais caracteres para a mesma resposta. Ele compensa onde o raciocínio explícito muda o resultado ou precisa ser revisado.
+
+- **A)** No fluxo do dia a dia, o custo e a latência extras não se pagam.
+- **B)** Em modelos de raciocínio, pedir "pense passo a passo" costuma ser desnecessário, porque eles já pensam antes de responder.
+- **C)** O few-shot resolve o formato, mas não explica o porquê nem trata bem a ambiguidade.
+
+</details>
+
 ### Fontes
 
 - [Anthropic: Prompt engineering overview](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview)
@@ -267,3 +325,7 @@ Para virar um eval completo, basta trocar o dicionário `respostas` por uma cham
 - [Kojima et al. (2022): Large Language Models are Zero-Shot Reasoners](https://arxiv.org/abs/2205.11916)
 - [Wang et al. (2022): Self-Consistency Improves Chain of Thought Reasoning](https://arxiv.org/abs/2203.11171)
 - [Yao et al. (2022): ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
+
+---
+
+[← 07 · Modelos de decisão: Jev e Laya](../07-modelos-de-decisao-jev-e-laya/) · [Índice da trilha](../) · [09 · Engenharia de contexto →](../09-engenharia-de-contexto/)

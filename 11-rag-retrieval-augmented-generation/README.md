@@ -317,6 +317,64 @@ As quatro métricas de contexto e geração vêm do **RAGAS** (Es et al., 2023),
 | Agentic retrieval | Um agente decide como, onde e quantas vezes buscar |
 | Golden set | Conjunto de perguntas com respostas e trechos corretos, usado para avaliar |
 
+### Teste seu entendimento
+
+Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+**1. Qual problema o RAG resolve melhor?**
+
+- A) Responder com base em informação privada ou atualizada que o modelo não viu no treino
+- B) Mudar o tom de voz do assistente
+- C) Deixar o modelo mais rápido
+- D) Eliminar completamente as alucinações
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: A.** O RAG busca os trechos certos na base da empresa e os coloca no contexto, para o modelo responder a partir deles.
+
+- **B)** Tom e comportamento são resolvidos com prompt ou fine-tuning.
+- **C)** O RAG acrescenta uma etapa de busca, então tende a deixar a resposta um pouco mais lenta.
+- **D)** Ele reduz, mas não zera: a busca pode trazer o trecho errado e o modelo pode interpretar mal.
+
+</details>
+
+**2. O assistente respondeu errado mesmo com RAG. Qual é a primeira coisa a investigar?**
+
+- A) O idioma do prompt
+- B) Se a recuperação trouxe os trechos certos
+- C) A temperatura
+- D) O tamanho do modelo
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: B.** Se o trecho certo não chegou ao contexto, nenhum modelo vai responder bem. Por isso se mede a recuperação separada da geração.
+
+- **A)** O idioma pode afetar a busca, mas a primeira pergunta é se o trecho foi encontrado.
+- **C)** Temperatura pode influenciar, mas raramente é a causa principal de uma resposta errada com RAG.
+- **D)** Um modelo maior não compensa a falta do documento certo.
+
+</details>
+
+**3. Por que se divide o documento em trechos (chunking) antes de indexar?**
+
+- A) Porque o banco vetorial não aceita textos longos de jeito nenhum
+- B) Para economizar espaço em disco
+- C) Para a busca achar a parte específica que responde à pergunta e caber na janela
+- D) Para esconder partes confidenciais
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: C.** Um trecho focado gera um vetor que representa bem um assunto, e só o necessário vai para o contexto.
+
+- **A)** O limite existe no modelo de embedding, mas o motivo principal é a precisão da busca.
+- **B)** Dividir não economiza espaço: o texto continua todo guardado.
+- **D)** Confidencialidade se resolve com permissões e filtros, não com chunking.
+
+</details>
+
 ### Fontes
 
 - [Lewis et al. (2020): Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
@@ -329,3 +387,7 @@ As quatro métricas de contexto e geração vêm do **RAGAS** (Es et al., 2023),
 - [Barnett et al. (2024): Seven Failure Points When Engineering a Retrieval Augmented Generation System](https://arxiv.org/abs/2401.05856)
 - [Liu et al. (2023): Lost in the Middle, How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
 - [Magesh et al. (2024): Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools](https://arxiv.org/abs/2405.20362)
+
+---
+
+[← 10 · Embeddings e bancos vetoriais](../10-embeddings-e-bancos-vetoriais/) · [Índice da trilha](../) · [12 · Fine-tuning →](../12-fine-tuning/)

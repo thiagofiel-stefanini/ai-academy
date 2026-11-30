@@ -247,6 +247,64 @@ Uma boa forma de colocar em produção é o **modo sombra** (*shadow mode*): o m
 | Baseline | A referência a ser batida, normalmente o melhor prompt |
 | Modo sombra (*shadow mode*) | Rodar o modelo em paralelo, sem decidir, para comparar com as decisões humanas |
 
+### Teste seu entendimento
+
+Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+**1. Em qual situação o fine-tuning é a escolha mais indicada?**
+
+- A) A empresa quer que o assistente saiba a política de reembolso que muda todo mês
+- B) O modelo precisa seguir um formato e um estilo muito específicos em alto volume, e o prompt não resolve
+- C) O time quer testar uma ideia nova em uma tarde
+- D) O assistente precisa citar a fonte de cada resposta
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: B.** Fine-tuning é bom para ensinar comportamento, formato e estilo consistentes, quando prompt e exemplos já não bastam.
+
+- **A)** Conhecimento que muda com frequência é caso de RAG, que se atualiza sem retreinar.
+- **C)** Para testar rápido, prompt é mais barato e mais ágil.
+- **D)** Citar fontes é natural no RAG, porque os trechos recuperados vêm com a origem.
+
+</details>
+
+**2. O que o LoRA muda em relação ao ajuste completo?**
+
+- A) Remove camadas do modelo
+- B) Congela os pesos originais e treina pequenas matrizes adicionais
+- C) Troca o modelo por um menor
+- D) Treina todos os pesos com mais dados
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: B.** O LoRA treina adaptadores de baixo posto, com uma fração mínima dos parâmetros, o que reduz muito a memória e o custo.
+
+- **A)** Remover partes é poda (atividade 06).
+- **C)** O modelo base continua o mesmo; só se acrescentam os adaptadores.
+- **D)** Isso descreve o ajuste completo, que é justamente o mais caro.
+
+</details>
+
+**3. Qual risco aparece quando se ajusta demais um modelo num conjunto pequeno?**
+
+- A) O modelo decora os exemplos e perde capacidade em casos novos ou em outras tarefas
+- B) O modelo passa a falar outro idioma
+- C) O modelo fica mais lento
+- D) O custo de inferência dobra
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: A.** É o sobreajuste (overfitting), e às vezes o esquecimento de habilidades que ele tinha antes. Por isso se avalia em casos fora do treino.
+
+- **B)** Não há mudança de idioma, a não ser que os dados induzam isso.
+- **C)** O ajuste não muda o tamanho do modelo, então a velocidade de resposta é a mesma.
+- **D)** O custo por chamada depende do tamanho do modelo e dos tokens, não do ajuste.
+
+</details>
+
 ### Fontes
 
 - [Hu et al. (2021): LoRA, Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
@@ -260,3 +318,7 @@ Uma boa forma de colocar em produção é o **modo sombra** (*shadow mode*): o m
 - [Microsoft Learn: Prompt engineering, RAG and fine-tuning (customizing LLMs)](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/customizing-llms)
 - [Microsoft Learn: Fine-tuning overview, when to fine-tune](https://learn.microsoft.com/azure/ai-studio/concepts/fine-tuning-overview)
 - [Hugging Face: PEFT](https://huggingface.co/docs/peft) e [TRL, SFTTrainer](https://huggingface.co/docs/trl/sft_trainer)
+
+---
+
+[← 11 · RAG (Retrieval-Augmented Generation)](../11-rag-retrieval-augmented-generation/) · [Índice da trilha](../) · [13 · Alucinações →](../13-alucinacoes/)
