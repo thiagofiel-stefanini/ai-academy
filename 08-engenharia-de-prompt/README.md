@@ -259,11 +259,25 @@ Para virar um eval completo, basta trocar o dicionário `respostas` por uma cham
 | Eval | Teste sistemático da qualidade das respostas |
 | Prompt injection | Texto malicioso que tenta sobrescrever as instruções do sistema |
 
-### Teste seu entendimento
+### Fontes
 
-Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+- [Anthropic: Prompt engineering overview](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview)
+- [Brown et al. (2020): Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
+- [Wei et al. (2022): Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903)
+- [Kojima et al. (2022): Large Language Models are Zero-Shot Reasoners](https://arxiv.org/abs/2205.11916)
+- [Wang et al. (2022): Self-Consistency Improves Chain of Thought Reasoning](https://arxiv.org/abs/2203.11171)
+- [Yao et al. (2022): ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
 
-**1. No eval da seção 7, a resposta zero-shot estava certa, mas reprovou. Por quê?**
+---
+
+## Teste seu entendimento
+
+> [!TIP]
+> Três perguntas para conferir o que ficou da atividade. Tente responder antes de abrir a resposta: cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+### Pergunta 1
+
+No eval da seção 7, a resposta zero-shot estava certa, mas reprovou. Por quê?
 
 - A) Porque ficou longa demais
 - B) Porque usou chain of thought sem pedir
@@ -271,7 +285,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Porque escolheu a categoria errada
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: C.** Sem a linha "Categoria: ... | Prioridade: ...", o sistema não consegue extrair a resposta. Em produção, isso vira um atendimento parado.
 
@@ -281,7 +295,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**2. Qual cuidado é essencial ao montar exemplos para few-shot?**
+### Pergunta 2
+
+Qual cuidado é essencial ao montar exemplos para few-shot?
 
 - A) Usar só exemplos da categoria mais comum
 - B) Mudar o formato a cada exemplo para o modelo aprender a flexibilidade
@@ -289,7 +305,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Usar o máximo de exemplos possível
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: C.** O modelo aprende o critério e o formato vendo os exemplos. Exemplos desequilibrados ou com formatos diferentes ensinam vieses e inconsistência.
 
@@ -299,7 +315,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**3. Quando o chain of thought vale o custo extra?**
+### Pergunta 3
+
+Quando o chain of thought vale o custo extra?
 
 - A) Em todas as mensagens, por segurança
 - B) Só em modelos de raciocínio
@@ -307,7 +325,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Em casos ambíguos, de baixa confiança ou que precisam de auditoria
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: D.** Neste exemplo, o CoT usou cerca de 10 vezes mais caracteres para a mesma resposta. Ele compensa onde o raciocínio explícito muda o resultado ou precisa ser revisado.
 
@@ -316,15 +334,6 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - **C)** O few-shot resolve o formato, mas não explica o porquê nem trata bem a ambiguidade.
 
 </details>
-
-### Fontes
-
-- [Anthropic: Prompt engineering overview](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview)
-- [Brown et al. (2020): Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
-- [Wei et al. (2022): Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903)
-- [Kojima et al. (2022): Large Language Models are Zero-Shot Reasoners](https://arxiv.org/abs/2205.11916)
-- [Wang et al. (2022): Self-Consistency Improves Chain of Thought Reasoning](https://arxiv.org/abs/2203.11171)
-- [Yao et al. (2022): ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
 
 ---
 

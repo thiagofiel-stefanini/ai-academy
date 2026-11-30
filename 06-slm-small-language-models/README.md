@@ -189,64 +189,6 @@ Dois aprendizados. Primeiro, a economia depende quase toda da **fração que sob
 | Taxa de escalonamento | Fração das mensagens que sobe para o modelo maior |
 | Pesos abertos (*open weights*) | Modelo cujos pesos podem ser baixados e rodados por conta própria |
 
-### Teste seu entendimento
-
-Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
-
-**1. Quanto de memória, aproximadamente, um modelo de 8 bilhões de parâmetros precisa só para os pesos em INT4?**
-
-- A) 1 GB
-- B) 32 GB
-- C) 16 GB
-- D) 4 GB
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: D.** INT4 usa meio byte por parâmetro: 8 bilhões × 0,5 byte = 4 GB.
-
-- **A)** 1 GB caberia num modelo de 2B em INT4, não de 8B.
-- **B)** 32 GB corresponderia a 4 bytes por parâmetro (FP32), que nem entrou na tabela.
-- **C)** 16 GB é o tamanho do mesmo modelo em FP16 (2 bytes por parâmetro).
-
-</details>
-
-**2. Num roteador SLM → LLM, qual métrica mais influencia a economia final?**
-
-- A) A temperatura usada no SLM
-- B) O número de parâmetros do LLM
-- C) A fração de mensagens que sobe para o LLM
-- D) O idioma das mensagens
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: C.** Na simulação, sair de 50% para 10% de escalonamento levou a economia de 45% para 85%. É essa fração que precisa ser medida.
-
-- **A)** A temperatura não muda o custo por mensagem.
-- **B)** O tamanho do LLM afeta o preço unitário, mas quem define quanto se paga no total é quantas mensagens chegam até ele.
-- **D)** O idioma muda um pouco a contagem de tokens, mas não é o fator principal do roteador.
-
-</details>
-
-**3. Qual técnica treina um modelo pequeno para imitar as respostas e probabilidades de um modelo grande?**
-
-- A) Destilação
-- B) Quantização
-- C) RAG
-- D) Poda
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: A.** Na destilação, o modelo grande é o professor e o pequeno é o aluno. O DistilBERT é o exemplo clássico.
-
-- **B)** Quantização reduz os bits de cada peso, sem professor nem aluno.
-- **C)** RAG traz documentos para o contexto na hora da pergunta. Não muda o modelo.
-- **D)** Poda remove partes do próprio modelo. Ela costuma ser combinada com destilação, mas é outra técnica.
-
-</details>
-
 ### Fontes
 
 - [Sanh et al. (2019): DistilBERT, a distilled version of BERT](https://arxiv.org/abs/1910.01108)
@@ -259,6 +201,73 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - [Mistral AI: Introducing Mistral 3](https://mistral.ai/news/mistral-3)
 - [Mistral AI (2026): Ministral 3 (Cascade Distillation)](https://arxiv.org/abs/2601.08584)
 - [Meta: Llama 3.2, modelos para borda e dispositivos móveis](https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/)
+
+---
+
+## Teste seu entendimento
+
+> [!TIP]
+> Três perguntas para conferir o que ficou da atividade. Tente responder antes de abrir a resposta: cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+### Pergunta 1
+
+Quanto de memória, aproximadamente, um modelo de 8 bilhões de parâmetros precisa só para os pesos em INT4?
+
+- A) 1 GB
+- B) 32 GB
+- C) 16 GB
+- D) 4 GB
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: D.** INT4 usa meio byte por parâmetro: 8 bilhões × 0,5 byte = 4 GB.
+
+- **A)** 1 GB caberia num modelo de 2B em INT4, não de 8B.
+- **B)** 32 GB corresponderia a 4 bytes por parâmetro (FP32), que nem entrou na tabela.
+- **C)** 16 GB é o tamanho do mesmo modelo em FP16 (2 bytes por parâmetro).
+
+</details>
+
+### Pergunta 2
+
+Num roteador SLM → LLM, qual métrica mais influencia a economia final?
+
+- A) A temperatura usada no SLM
+- B) O número de parâmetros do LLM
+- C) A fração de mensagens que sobe para o LLM
+- D) O idioma das mensagens
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: C.** Na simulação, sair de 50% para 10% de escalonamento levou a economia de 45% para 85%. É essa fração que precisa ser medida.
+
+- **A)** A temperatura não muda o custo por mensagem.
+- **B)** O tamanho do LLM afeta o preço unitário, mas quem define quanto se paga no total é quantas mensagens chegam até ele.
+- **D)** O idioma muda um pouco a contagem de tokens, mas não é o fator principal do roteador.
+
+</details>
+
+### Pergunta 3
+
+Qual técnica treina um modelo pequeno para imitar as respostas e probabilidades de um modelo grande?
+
+- A) Destilação
+- B) Quantização
+- C) RAG
+- D) Poda
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: A.** Na destilação, o modelo grande é o professor e o pequeno é o aluno. O DistilBERT é o exemplo clássico.
+
+- **B)** Quantização reduz os bits de cada peso, sem professor nem aluno.
+- **C)** RAG traz documentos para o contexto na hora da pergunta. Não muda o modelo.
+- **D)** Poda remove partes do próprio modelo. Ela costuma ser combinada com destilação, mas é outra técnica.
+
+</details>
 
 ---
 

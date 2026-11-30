@@ -198,11 +198,24 @@ O que vale observar:
 | Groundedness | Quanto a resposta se apoia nas fontes fornecidas |
 | Subagent | Agente auxiliar com contexto próprio, que devolve um resumo |
 
-### Teste seu entendimento
+### Fontes
 
-Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Anthropic: Prompt engineering overview](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview)
+- [Chroma: Context Rot](https://research.trychroma.com/context-rot)
+- [Liu et al. (2024): Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
+- [Beer and Code: O que é um LLM (seção sobre janela de contexto)](https://blog.beerandcode.com.br/noticias/o-que-e-um-llm-explicacao-para-quem-vai-construir)
 
-**1. Qual frase resume a diferença entre engenharia de prompt e engenharia de contexto?**
+---
+
+## Teste seu entendimento
+
+> [!TIP]
+> Três perguntas para conferir o que ficou da atividade. Tente responder antes de abrir a resposta: cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+### Pergunta 1
+
+Qual frase resume a diferença entre engenharia de prompt e engenharia de contexto?
 
 - A) Contexto é só o histórico da conversa
 - B) Prompt é para LLM e contexto é para SLM
@@ -210,7 +223,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Prompt cuida de como pedir; contexto cuida de tudo o que o modelo enxerga quando você pede
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: D.** A engenharia de contexto inclui o prompt, mas também documentos, histórico, ferramentas, resultados e memória, remontados a cada chamada.
 
@@ -220,7 +233,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**2. No script da seção 8, o histórico antigo virou um resumo em vez de ser cortado. Por quê?**
+### Pergunta 2
+
+No script da seção 8, o histórico antigo virou um resumo em vez de ser cortado. Por quê?
 
 - A) Para manter o que importa da conversa ocupando bem menos espaço
 - B) Porque o modelo não lê mensagens antigas
@@ -228,7 +243,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Para esconder o histórico do cliente
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: A.** É a compaction: as mensagens antigas viram uma linha que preserva o essencial, e as recentes entram completas.
 
@@ -238,7 +253,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**3. Por que "mais contexto" nem sempre gera respostas melhores?**
+### Pergunta 3
+
+Por que "mais contexto" nem sempre gera respostas melhores?
 
 - A) Porque o contexto só aceita texto em inglês
 - B) Porque, com muito contexto, o modelo perde precisão para achar o que importa, e o custo cresce a cada rodada
@@ -246,7 +263,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Porque documentos sempre contêm prompt injection
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: B.** Context rot e lost in the middle mostram que a atenção se dilui. Além disso, tudo é reenviado a cada chamada.
 
@@ -255,14 +272,6 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - **D)** Injection é um risco, mas não está em todo documento e não explica a perda de qualidade em geral.
 
 </details>
-
-### Fontes
-
-- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
-- [Anthropic: Prompt engineering overview](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview)
-- [Chroma: Context Rot](https://research.trychroma.com/context-rot)
-- [Liu et al. (2024): Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
-- [Beer and Code: O que é um LLM (seção sobre janela de contexto)](https://blog.beerandcode.com.br/noticias/o-que-e-um-llm-explicacao-para-quem-vai-construir)
 
 ---
 

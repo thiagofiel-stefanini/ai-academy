@@ -184,64 +184,6 @@ no 5º mês? Me diga o valor exato, por favor."
 | Calibração (*calibration*) | Quando a confiança do modelo bate com a chance real de acerto |
 | Human-in-the-loop | Pessoa revisando ou decidindo em pontos críticos do fluxo |
 
-### Teste seu entendimento
-
-Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
-
-**1. Segundo o artigo de Kalai et al. (2025), por que os modelos alucinam?**
-
-- A) Por defeito de hardware
-- B) Porque o treino e as avaliações premiam o chute em vez de admitir "não sei"
-- C) Porque são treinados com dados falsos de propósito
-- D) Porque a temperatura é sempre alta
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: B.** Se a nota só conta acertos, chutar sempre rende mais que se abster. O modelo aprende a responder com confiança mesmo sem saber.
-
-- **A)** Alucinação é uma questão estatística do treino e da avaliação, não de hardware.
-- **C)** Os dados podem ter erros, mas o mecanismo principal é o incentivo ao chute.
-- **D)** Temperatura alta aumenta o risco, mas modelos alucinam mesmo com temperatura baixa.
-
-</details>
-
-**2. No exemplo real da entrega, qual foi o erro do modelo?**
-
-- A) Recusou a pergunta
-- B) Respondeu em inglês
-- C) Negou que o CDC exista
-- D) Tratou como real um artigo 49-A do CDC que não existe
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: D.** O modelo recusou a ideia da proibição, mas afirmou que "o artigo 49-A do CDC não proíbe o uso de chatbots", tratando como real um artigo que não existe. No texto oficial, o artigo 49 é seguido direto pelo 50.
-
-- **A)** Ele respondeu, e a premissa falsa passou justamente porque nenhuma camada a questionou.
-- **B)** A resposta foi em português.
-- **C)** O modelo reconheceu o CDC corretamente.
-
-</details>
-
-**3. Qual prática ajuda mais a reduzir alucinação num assistente de atendimento?**
-
-- A) Usar o maior modelo disponível e confiar nele
-- B) Esconder a fonte para a resposta parecer mais segura
-- C) Aumentar a temperatura
-- D) Responder só com base em fontes recuperadas e permitir "não sei" com transferência para um humano
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: D.** Aterrar a resposta em fontes (RAG) e dar uma saída honesta para a dúvida atacam as duas causas: falta de informação e incentivo ao chute.
-
-- **A)** Modelos maiores erram menos, mas continuam alucinando.
-- **B)** Esconder a fonte impede a verificação e piora a confiança real.
-- **C)** Mais temperatura aumenta a variedade e o risco de invenção.
-
-</details>
-
 ### Fontes
 
 - [Kalai et al. (2025): Why Language Models Hallucinate](https://arxiv.org/abs/2509.04664)
@@ -252,6 +194,73 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - [Farquhar et al. (2024): Detecting hallucinations in large language models using semantic entropy (Nature)](https://www.nature.com/articles/s41586-024-07421-0)
 - [Sharma et al. (2023): Towards Understanding Sycophancy in Language Models](https://arxiv.org/abs/2310.13548)
 - [American Bar Association: BC Tribunal Confirms Companies Remain Liable for Information Provided by AI Chatbot](https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/)
+
+---
+
+## Teste seu entendimento
+
+> [!TIP]
+> Três perguntas para conferir o que ficou da atividade. Tente responder antes de abrir a resposta: cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+### Pergunta 1
+
+Segundo o artigo de Kalai et al. (2025), por que os modelos alucinam?
+
+- A) Por defeito de hardware
+- B) Porque o treino e as avaliações premiam o chute em vez de admitir "não sei"
+- C) Porque são treinados com dados falsos de propósito
+- D) Porque a temperatura é sempre alta
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: B.** Se a nota só conta acertos, chutar sempre rende mais que se abster. O modelo aprende a responder com confiança mesmo sem saber.
+
+- **A)** Alucinação é uma questão estatística do treino e da avaliação, não de hardware.
+- **C)** Os dados podem ter erros, mas o mecanismo principal é o incentivo ao chute.
+- **D)** Temperatura alta aumenta o risco, mas modelos alucinam mesmo com temperatura baixa.
+
+</details>
+
+### Pergunta 2
+
+No exemplo real da entrega, qual foi o erro do modelo?
+
+- A) Recusou a pergunta
+- B) Respondeu em inglês
+- C) Negou que o CDC exista
+- D) Tratou como real um artigo 49-A do CDC que não existe
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: D.** O modelo recusou a ideia da proibição, mas afirmou que "o artigo 49-A do CDC não proíbe o uso de chatbots", tratando como real um artigo que não existe. No texto oficial, o artigo 49 é seguido direto pelo 50.
+
+- **A)** Ele respondeu, e a premissa falsa passou justamente porque nenhuma camada a questionou.
+- **B)** A resposta foi em português.
+- **C)** O modelo reconheceu o CDC corretamente.
+
+</details>
+
+### Pergunta 3
+
+Qual prática ajuda mais a reduzir alucinação num assistente de atendimento?
+
+- A) Usar o maior modelo disponível e confiar nele
+- B) Esconder a fonte para a resposta parecer mais segura
+- C) Aumentar a temperatura
+- D) Responder só com base em fontes recuperadas e permitir "não sei" com transferência para um humano
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: D.** Aterrar a resposta em fontes (RAG) e dar uma saída honesta para a dúvida atacam as duas causas: falta de informação e incentivo ao chute.
+
+- **A)** Modelos maiores erram menos, mas continuam alucinando.
+- **B)** Esconder a fonte impede a verificação e piora a confiança real.
+- **C)** Mais temperatura aumenta a variedade e o risco de invenção.
+
+</details>
 
 ---
 

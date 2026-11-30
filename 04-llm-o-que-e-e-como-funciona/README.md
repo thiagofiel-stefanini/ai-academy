@@ -190,11 +190,24 @@ Geração: a fatura chegou atrasado .
 | Data de corte (*knowledge cutoff*) | Até quando vão os dados do pré-treino |
 | Logits | As notas brutas que o modelo dá a cada token antes de virar probabilidade |
 
-### Teste seu entendimento
+### Fontes
 
-Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+- [Vaswani et al. (2017): Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- [Ouyang et al. (2022): Training language models to follow instructions with human feedback (InstructGPT)](https://arxiv.org/abs/2203.02155)
+- [OpenAI: Aligning language models to follow instructions](https://openai.com/index/instruction-following/)
+- [Anthropic: Glossário (Claude Platform Docs)](https://platform.claude.com/docs/en/about-claude/glossary)
+- [Jay Alammar: The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
 
-**1. O que um LLM faz, no nível mais básico, a cada passo da geração?**
+---
+
+## Teste seu entendimento
+
+> [!TIP]
+> Três perguntas para conferir o que ficou da atividade. Tente responder antes de abrir a resposta: cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+### Pergunta 1
+
+O que um LLM faz, no nível mais básico, a cada passo da geração?
 
 - A) Escreve a frase inteira de uma vez e depois revisa
 - B) Consulta a internet para confirmar a informação
@@ -202,7 +215,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Calcula a probabilidade de cada token possível e escolhe o próximo
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: D.** O LLM gera um token por vez: dá uma nota a cada token do vocabulário, transforma as notas em probabilidades e escolhe o próximo.
 
@@ -212,7 +225,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**2. No InstructGPT, um modelo de 1,3 bilhão de parâmetros foi preferido pelas pessoas a um GPT-3 de 175 bilhões. O que explica isso?**
+### Pergunta 2
+
+No InstructGPT, um modelo de 1,3 bilhão de parâmetros foi preferido pelas pessoas a um GPT-3 de 175 bilhões. O que explica isso?
 
 - A) O modelo menor usava RAG
 - B) O modelo maior tinha um erro de configuração
@@ -220,7 +235,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) O modelo menor passou por ajuste com instruções e feedback humano (SFT e RLHF)
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: D.** O pré-treino ensina a continuar texto; o ajuste com instruções e preferência humana ensina a ser útil. Esse segundo passo pesou mais que o tamanho.
 
@@ -230,7 +245,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**3. Qual é o papel do mecanismo de atenção no Transformer?**
+### Pergunta 3
+
+Qual é o papel do mecanismo de atenção no Transformer?
 
 - A) Reduzir o tamanho do modelo
 - B) Impedir que o modelo alucine
@@ -238,7 +255,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Guardar a memória entre uma conversa e outra
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: C.** A atenção permite que, em "o banco estava cheio", a palavra "banco" seja interpretada pelas palavras ao redor.
 
@@ -247,14 +264,6 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - **D)** O modelo não tem memória entre chamadas. A atenção atua só dentro da janela de contexto da chamada atual.
 
 </details>
-
-### Fontes
-
-- [Vaswani et al. (2017): Attention Is All You Need](https://arxiv.org/abs/1706.03762)
-- [Ouyang et al. (2022): Training language models to follow instructions with human feedback (InstructGPT)](https://arxiv.org/abs/2203.02155)
-- [OpenAI: Aligning language models to follow instructions](https://openai.com/index/instruction-following/)
-- [Anthropic: Glossário (Claude Platform Docs)](https://platform.claude.com/docs/en/about-claude/glossary)
-- [Jay Alammar: The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
 
 ---
 

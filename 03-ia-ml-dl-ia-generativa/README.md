@@ -201,64 +201,6 @@ Num único atendimento por voz, as quatro camadas trabalham em sequência: Deep 
 | ASR e TTS | Fala para texto (*speech recognition*) e texto para fala (*text-to-speech*) |
 | Generalização | A capacidade de acertar em exemplos que o modelo nunca viu |
 
-### Teste seu entendimento
-
-Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
-
-**1. Um sistema de URA com menu "digite 1 para segunda via, 2 para cancelamento" pertence a qual camada?**
-
-- A) Machine Learning
-- B) IA por regras
-- C) IA Generativa
-- D) Deep Learning
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: B.** A lógica foi escrita por uma pessoa como "se o cliente digitar 1, então...". Nada foi aprendido com dados.
-
-- **A)** Machine Learning exige que o sistema aprenda padrões com exemplos. O menu não aprende nada.
-- **C)** O menu não cria conteúdo novo: as opções e as falas são sempre as mesmas.
-- **D)** Não há rede neural envolvida, só uma tabela de opções fixas.
-
-</details>
-
-**2. No exemplo em Python da seção 4, por que o modelo de ML errou a frase "o boleto veio com valor errado, quero cancelar a cobrança"?**
-
-- A) Porque TF-IDF não entende português
-- B) Porque a regressão logística não serve para texto
-- C) Porque a intenção real (contestar a cobrança) não existe entre as classes do treino
-- D) Porque foi treinado com poucos exemplos e precisaria de mais dados
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: C.** Um classificador só escolhe entre as classes que conhece. Como "contestação" não estava no treino, ele escolheu a mais parecida (cancelamento).
-
-- **A)** O TF-IDF trabalha com as palavras de qualquer idioma, e o mesmo modelo acertou outras frases em português.
-- **B)** Regressão logística com TF-IDF é um método clássico e eficaz para texto, e acertou 4 das 5 frases do teste.
-- **D)** Mais exemplos das mesmas três classes não criam uma quarta classe. O erro continuaria.
-
-</details>
-
-**3. Qual afirmação sobre as camadas é verdadeira?**
-
-- A) Toda IA Generativa é Deep Learning
-- B) Deep Learning substituiu os sistemas por regras
-- C) IA Generativa não usa Machine Learning
-- D) Todo Machine Learning é Deep Learning
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: A.** As camadas são uma dentro da outra: a IA Generativa atual é construída com redes neurais profundas, logo é Deep Learning.
-
-- **B)** As camadas convivem. Regras continuam sendo a melhor opção para lógica fixa e auditável, como elegibilidade.
-- **C)** IA Generativa é ML: os modelos aprendem com dados durante o treino.
-- **D)** É o contrário: Deep Learning é um tipo de ML. Uma árvore de decisão é ML sem ser Deep Learning.
-
-</details>
-
 ### Fontes
 
 - [Turing (1950): Computing Machinery and Intelligence](https://academic.oup.com/mind/article/LIX/236/433/986238)
@@ -272,6 +214,73 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - [Goodfellow, Bengio e Courville: Deep Learning (livro aberto)](https://www.deeplearningbook.org/)
 - [Anthropic: Donating the Model Context Protocol and establishing the Agentic AI Foundation](https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation)
 - [scikit-learn: Working With Text Data](https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html)
+
+---
+
+## Teste seu entendimento
+
+> [!TIP]
+> Três perguntas para conferir o que ficou da atividade. Tente responder antes de abrir a resposta: cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+### Pergunta 1
+
+Um sistema de URA com menu "digite 1 para segunda via, 2 para cancelamento" pertence a qual camada?
+
+- A) Machine Learning
+- B) IA por regras
+- C) IA Generativa
+- D) Deep Learning
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: B.** A lógica foi escrita por uma pessoa como "se o cliente digitar 1, então...". Nada foi aprendido com dados.
+
+- **A)** Machine Learning exige que o sistema aprenda padrões com exemplos. O menu não aprende nada.
+- **C)** O menu não cria conteúdo novo: as opções e as falas são sempre as mesmas.
+- **D)** Não há rede neural envolvida, só uma tabela de opções fixas.
+
+</details>
+
+### Pergunta 2
+
+No exemplo em Python da seção 4, por que o modelo de ML errou a frase "o boleto veio com valor errado, quero cancelar a cobrança"?
+
+- A) Porque TF-IDF não entende português
+- B) Porque a regressão logística não serve para texto
+- C) Porque a intenção real (contestar a cobrança) não existe entre as classes do treino
+- D) Porque foi treinado com poucos exemplos e precisaria de mais dados
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: C.** Um classificador só escolhe entre as classes que conhece. Como "contestação" não estava no treino, ele escolheu a mais parecida (cancelamento).
+
+- **A)** O TF-IDF trabalha com as palavras de qualquer idioma, e o mesmo modelo acertou outras frases em português.
+- **B)** Regressão logística com TF-IDF é um método clássico e eficaz para texto, e acertou 4 das 5 frases do teste.
+- **D)** Mais exemplos das mesmas três classes não criam uma quarta classe. O erro continuaria.
+
+</details>
+
+### Pergunta 3
+
+Qual afirmação sobre as camadas é verdadeira?
+
+- A) Toda IA Generativa é Deep Learning
+- B) Deep Learning substituiu os sistemas por regras
+- C) IA Generativa não usa Machine Learning
+- D) Todo Machine Learning é Deep Learning
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: A.** As camadas são uma dentro da outra: a IA Generativa atual é construída com redes neurais profundas, logo é Deep Learning.
+
+- **B)** As camadas convivem. Regras continuam sendo a melhor opção para lógica fixa e auditável, como elegibilidade.
+- **C)** IA Generativa é ML: os modelos aprendem com dados durante o treino.
+- **D)** É o contrário: Deep Learning é um tipo de ML. Uma árvore de decisão é ML sem ser Deep Learning.
+
+</details>
 
 ---
 

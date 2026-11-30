@@ -272,11 +272,25 @@ No [UrbanIQ](https://github.com/Ant4rez/UrbanIq), cada chamado urbano recebe um 
 
 **A parte interessante é que eles se completam.** Um modelo de decisão poderia ler a descrição livre do chamado ("tem um fio caído na frente da escola") e extrair o que a fórmula precisa: o nível de risco (Score), se é reiteração de outro chamado (Noul) e a subcategoria certa (Choice). A fórmula do UrbanIQ continuaria fazendo a conta no código. É exatamente a boa prática do Jev: **o modelo julga, a matemática fica no código.**
 
-### Teste seu entendimento
+### Fontes
 
-Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+- [InfoQ: TypeSafe AI Releases Jev](https://www.infoq.com/news/2026/10/typesafe-ai-jev-released/)
+- [Firecrawl: What Is Jev? Inside TypeSafe's Decision-Only AI Model](https://www.firecrawl.dev/blog/what-is-jev)
+- [Laya vs. TypeSafe Jev (Laya Studio)](https://laya.studio/blog/laya-vs-typesafe-jev-choosing-your-system-1-decision-model)
+- [Laya: The Open-Source Jev Alternative, Benchmarked Honestly (Flowtivity)](https://flowtivity.ai/blog/laya-open-source-jev-alternative/)
+- [Type-Safe Is Not Error-Free (arXiv)](https://arxiv.org/pdf/2609.26758)
+- [Guo et al. (2017): On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599)
 
-**1. Qual é a principal vantagem de um modelo de decisão sobre um LLM para classificar 100 mil mensagens por dia?**
+---
+
+## Teste seu entendimento
+
+> [!TIP]
+> Três perguntas para conferir o que ficou da atividade. Tente responder antes de abrir a resposta: cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+### Pergunta 1
+
+Qual é a principal vantagem de um modelo de decisão sobre um LLM para classificar 100 mil mensagens por dia?
 
 - A) Ele devolve uma resposta tipada, com probabilidade, rápido e sem texto para interpretar
 - B) Ele escreve respostas mais naturais
@@ -284,7 +298,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Ele nunca erra
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: A.** A resposta é sempre uma das opções definidas, com probabilidade e confiança. Isso elimina o parsing frágil e reduz custo e latência.
 
@@ -294,7 +308,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**2. No teste de calibração da seção 8, o modelo "convencido" diz 95% e acerta 83%. Qual o risco disso?**
+### Pergunta 2
+
+No teste de calibração da seção 8, o modelo "convencido" diz 95% e acerta 83%. Qual o risco disso?
 
 - A) Nenhum, porque 83% ainda é alto
 - B) O ECE ficar negativo
@@ -302,7 +318,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) O modelo ficar mais lento
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: C.** Se a confiança declarada é maior que a real, o limite de 0,70 deixa passar casos que deveriam ir para um humano ou um LLM.
 
@@ -312,7 +328,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**3. Onde deve ficar a regra "mensagem de pagamento com urgência vai para a fila do financeiro com prioridade alta"?**
+### Pergunta 3
+
+Onde deve ficar a regra "mensagem de pagamento com urgência vai para a fila do financeiro com prioridade alta"?
 
 - A) No treinamento do modelo
 - B) No código que recebe a resposta tipada
@@ -320,7 +338,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Dentro do prompt do modelo de decisão
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: B.** O modelo julga e o código age. Assim a regra é auditável, versionada e muda sem retreinar nada.
 
@@ -329,15 +347,6 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - **D)** Colocar regra de negócio no modelo a torna difícil de auditar e de mudar.
 
 </details>
-
-### Fontes
-
-- [InfoQ: TypeSafe AI Releases Jev](https://www.infoq.com/news/2026/10/typesafe-ai-jev-released/)
-- [Firecrawl: What Is Jev? Inside TypeSafe's Decision-Only AI Model](https://www.firecrawl.dev/blog/what-is-jev)
-- [Laya vs. TypeSafe Jev (Laya Studio)](https://laya.studio/blog/laya-vs-typesafe-jev-choosing-your-system-1-decision-model)
-- [Laya: The Open-Source Jev Alternative, Benchmarked Honestly (Flowtivity)](https://flowtivity.ai/blog/laya-open-source-jev-alternative/)
-- [Type-Safe Is Not Error-Free (arXiv)](https://arxiv.org/pdf/2609.26758)
-- [Guo et al. (2017): On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599)
 
 ---
 

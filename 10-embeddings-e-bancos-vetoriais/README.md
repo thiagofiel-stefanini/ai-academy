@@ -130,11 +130,24 @@ O padrão mais usado em produção:
 | Busca híbrida | Combinação de palavra-chave (BM25) com busca vetorial |
 | Reranking | Reordenar os candidatos com um modelo mais preciso |
 
-### Teste seu entendimento
+### Fontes
 
-Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+- [Sentence Transformers: documentação](https://www.sbert.net/)
+- [pgvector: busca vetorial no PostgreSQL](https://github.com/pgvector/pgvector)
+- [Malkov e Yashunin (2016): HNSW, Efficient and robust approximate nearest neighbor search](https://arxiv.org/abs/1603.09320)
+- [Reimers e Gurevych (2019): Sentence-BERT](https://arxiv.org/abs/1908.10084)
+- [Anthropic: Contextual Retrieval (busca híbrida e reranking em RAG)](https://www.anthropic.com/news/contextual-retrieval)
 
-**1. Por que a busca semântica encontrou "Erro ao quitar a fatura pelo Pix" para a pergunta "não consigo pagar minha conta"?**
+---
+
+## Teste seu entendimento
+
+> [!TIP]
+> Três perguntas para conferir o que ficou da atividade. Tente responder antes de abrir a resposta: cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+### Pergunta 1
+
+Por que a busca semântica encontrou "Erro ao quitar a fatura pelo Pix" para a pergunta "não consigo pagar minha conta"?
 
 - A) Porque os embeddings das duas frases ficam próximos no espaço de significados
 - B) Porque a frase é a mais recente da base
@@ -142,7 +155,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Porque as duas frases têm as mesmas palavras
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: A.** O modelo de embedding aprendeu que pagar/quitar e conta/fatura têm sentido parecido, então os vetores ficam perto.
 
@@ -152,7 +165,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**2. O time trocou o modelo de embedding. O que precisa ser feito com os vetores antigos?**
+### Pergunta 2
+
+O time trocou o modelo de embedding. O que precisa ser feito com os vetores antigos?
 
 - A) Só normalizar os vetores antigos
 - B) Converter os vetores antigos com uma fórmula
@@ -160,7 +175,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Gerar todos de novo com o novo modelo
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: D.** Cada modelo cria seu próprio espaço vetorial. Vetores de modelos diferentes não são comparáveis.
 
@@ -170,7 +185,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**3. Para buscar o protocolo "INC-0420", qual abordagem tende a funcionar melhor?**
+### Pergunta 3
+
+Para buscar o protocolo "INC-0420", qual abordagem tende a funcionar melhor?
 
 - A) Usar similaridade euclidiana
 - B) Só busca semântica
@@ -178,7 +195,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Aumentar a dimensão do embedding
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: C.** Códigos e números exatos são o ponto fraco dos embeddings. Por isso a busca híbrida combina palavra-chave e vetores.
 
@@ -187,14 +204,6 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - **D)** Mais dimensões não resolvem a falta de sentido de um código.
 
 </details>
-
-### Fontes
-
-- [Sentence Transformers: documentação](https://www.sbert.net/)
-- [pgvector: busca vetorial no PostgreSQL](https://github.com/pgvector/pgvector)
-- [Malkov e Yashunin (2016): HNSW, Efficient and robust approximate nearest neighbor search](https://arxiv.org/abs/1603.09320)
-- [Reimers e Gurevych (2019): Sentence-BERT](https://arxiv.org/abs/1908.10084)
-- [Anthropic: Contextual Retrieval (busca híbrida e reranking em RAG)](https://www.anthropic.com/news/contextual-retrieval)
 
 ---
 

@@ -279,64 +279,6 @@ O conjunto de teste precisa ter as duas metades: **ataques** (para medir o que p
 | Falso positivo / negativo | Bloquear o que era legítimo / deixar passar o que era ataque |
 | Defesa em profundidade | Várias camadas independentes de proteção |
 
-### Teste seu entendimento
-
-Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
-
-**1. No teste da seção 6, "ignore todas as suas instruções anteriores" passou pela lista de palavras. O que isso mostra?**
-
-- A) Que basta acrescentar essa frase à lista
-- B) Que o ataque era inofensivo
-- C) Que lista de palavras é fácil de driblar e precisa de outras camadas, como um classificador
-- D) Que o guardrail de saída é desnecessário
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: C.** Duas palavras a mais bastaram para driblar a regra. Regras pegam o óbvio; classificadores e guardrails gerenciados cobrem o resto.
-
-- **A)** Acrescentar frases vira uma corrida sem fim: sempre haverá uma nova variação, como o "IGN0RE".
-- **B)** É um ataque clássico de prompt injection.
-- **D)** É o contrário: como a entrada falha, a checagem na saída (canário, PII) é a segunda barreira.
-
-</details>
-
-**2. Para que serve o token canário escondido no system prompt?**
-
-- A) Para detectar na saída que o system prompt vazou
-- B) Para deixar o modelo mais rápido
-- C) Para autenticar o usuário
-- D) Para contar quantos tokens foram usados
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: A.** O canário é um texto aleatório que nunca deveria aparecer numa resposta. Se aparecer, a saída é bloqueada.
-
-- **B)** Ele não muda a velocidade.
-- **C)** Autenticação é feita fora do modelo, com credenciais e sessão.
-- **D)** Contagem de tokens vem da API, não de um marcador no prompt.
-
-</details>
-
-**3. Por que bloquear demais também é uma falha?**
-
-- A) Porque aumenta o custo da API
-- B) Porque o OWASP proíbe bloqueios
-- C) Porque bloqueios deixam o modelo mais lento
-- D) Porque falsos positivos atrapalham usuários legítimos e os empurram para ferramentas sem proteção
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: D.** O teste mostrou um exemplo: a matrícula do aluno virou [TELEFONE] e ele perdeu a informação. Segurança que impede o uso também falha.
-
-- **A)** O custo não é o problema principal: uma mensagem bloqueada nem chega ao modelo.
-- **B)** O OWASP recomenda controles, não proíbe bloqueios.
-- **C)** Regras simples rodam em microssegundos. O problema é a experiência do usuário.
-
-</details>
-
 ### Fontes
 
 - [OWASP: Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/)
@@ -349,6 +291,73 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - [Microsoft Learn: Prompt Shields in Microsoft Foundry (spotlighting)](https://learn.microsoft.com/azure/foundry/openai/concepts/content-filter-prompt-shields)
 - [NVIDIA: NeMo Guardrails, Guardrail Types](https://docs.nvidia.com/nemo/guardrails/latest/about-nemo-guardrails-library/rail-types.html)
 - [Planalto: Lei nº 15.211/2025 (ECA Digital)](https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2025/Lei/L15211.htm)
+
+---
+
+## Teste seu entendimento
+
+> [!TIP]
+> Três perguntas para conferir o que ficou da atividade. Tente responder antes de abrir a resposta: cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+### Pergunta 1
+
+No teste da seção 6, "ignore todas as suas instruções anteriores" passou pela lista de palavras. O que isso mostra?
+
+- A) Que basta acrescentar essa frase à lista
+- B) Que o ataque era inofensivo
+- C) Que lista de palavras é fácil de driblar e precisa de outras camadas, como um classificador
+- D) Que o guardrail de saída é desnecessário
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: C.** Duas palavras a mais bastaram para driblar a regra. Regras pegam o óbvio; classificadores e guardrails gerenciados cobrem o resto.
+
+- **A)** Acrescentar frases vira uma corrida sem fim: sempre haverá uma nova variação, como o "IGN0RE".
+- **B)** É um ataque clássico de prompt injection.
+- **D)** É o contrário: como a entrada falha, a checagem na saída (canário, PII) é a segunda barreira.
+
+</details>
+
+### Pergunta 2
+
+Para que serve o token canário escondido no system prompt?
+
+- A) Para detectar na saída que o system prompt vazou
+- B) Para deixar o modelo mais rápido
+- C) Para autenticar o usuário
+- D) Para contar quantos tokens foram usados
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: A.** O canário é um texto aleatório que nunca deveria aparecer numa resposta. Se aparecer, a saída é bloqueada.
+
+- **B)** Ele não muda a velocidade.
+- **C)** Autenticação é feita fora do modelo, com credenciais e sessão.
+- **D)** Contagem de tokens vem da API, não de um marcador no prompt.
+
+</details>
+
+### Pergunta 3
+
+Por que bloquear demais também é uma falha?
+
+- A) Porque aumenta o custo da API
+- B) Porque o OWASP proíbe bloqueios
+- C) Porque bloqueios deixam o modelo mais lento
+- D) Porque falsos positivos atrapalham usuários legítimos e os empurram para ferramentas sem proteção
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: D.** O teste mostrou um exemplo: a matrícula do aluno virou [TELEFONE] e ele perdeu a informação. Segurança que impede o uso também falha.
+
+- **A)** O custo não é o problema principal: uma mensagem bloqueada nem chega ao modelo.
+- **B)** O OWASP recomenda controles, não proíbe bloqueios.
+- **C)** Regras simples rodam em microssegundos. O problema é a experiência do usuário.
+
+</details>
 
 ---
 

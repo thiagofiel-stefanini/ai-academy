@@ -172,11 +172,25 @@ E os tokens de entrada **acumulam** a cada mensagem, porque o histórico é reen
 | Cache de prompt (*prompt caching*) | Reaproveitar a parte repetida do prompt para pagar e esperar menos |
 | Compaction | Resumir o histórico antigo para liberar espaço na janela |
 
-### Teste seu entendimento
+### Fontes
 
-Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+- [Petrov et al. (2023): Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425)
+- [Sennrich et al. (2016): Neural Machine Translation of Rare Words with Subword Units (BPE)](https://arxiv.org/abs/1508.07909)
+- [Holtzman et al. (2019): The Curious Case of Neural Text Degeneration (top-p)](https://arxiv.org/abs/1904.09751)
+- [Anthropic: Context windows (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Anthropic: Token counting (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+- [OpenAI: tiktoken](https://github.com/openai/tiktoken)
 
-**1. Por que a mesma frase costuma gastar mais tokens em português do que em inglês?**
+---
+
+## Teste seu entendimento
+
+> [!TIP]
+> Três perguntas para conferir o que ficou da atividade. Tente responder antes de abrir a resposta: cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+### Pergunta 1
+
+Por que a mesma frase costuma gastar mais tokens em português do que em inglês?
 
 - A) Porque os acentos são cobrados à parte
 - B) Porque o português tem mais palavras por frase
@@ -184,7 +198,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Porque o modelo traduz para o inglês antes de responder
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: C.** O vocabulário de tokens é montado a partir dos textos de treino, que são majoritariamente em inglês. Palavras em português viram mais pedaços.
 
@@ -194,7 +208,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**2. Num atendimento longo, o bot "esquece" o número do pedido informado no começo. Qual é a correção mais robusta?**
+### Pergunta 2
+
+Num atendimento longo, o bot "esquece" o número do pedido informado no começo. Qual é a correção mais robusta?
 
 - A) Trocar por um modelo com janela infinita
 - B) Guardar o número fora do modelo (num banco) e reenviá-lo no contexto quando for necessário
@@ -202,7 +218,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) Pedir ao cliente para repetir o número a cada mensagem
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: B.** O modelo só enxerga o que está na janela. Dados importantes devem ficar fora dele e voltar ao contexto quando precisar.
 
@@ -212,7 +228,9 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 
 </details>
 
-**3. Com temperatura 0,2, o exemplo da seção 4 deu 95% de chance para "enviado". O que acontece ao subir para 1,5?**
+### Pergunta 3
+
+Com temperatura 0,2, o exemplo da seção 4 deu 95% de chance para "enviado". O que acontece ao subir para 1,5?
 
 - A) As probabilidades ficam mais espalhadas e outras palavras ganham chance
 - B) A resposta fica mais correta
@@ -220,7 +238,7 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - D) "enviado" passa a ter 100%
 
 <details>
-<summary>Ver resposta</summary>
+<summary><b>Ver resposta</b></summary>
 
 **Resposta: A.** A temperatura divide as notas antes do softmax. Valores altos achatam a distribuição: "enviado" caiu para 36% e as outras opções subiram.
 
@@ -229,15 +247,6 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - **D)** Isso acontece quando a temperatura se aproxima de zero, não quando sobe.
 
 </details>
-
-### Fontes
-
-- [Petrov et al. (2023): Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425)
-- [Sennrich et al. (2016): Neural Machine Translation of Rare Words with Subword Units (BPE)](https://arxiv.org/abs/1508.07909)
-- [Holtzman et al. (2019): The Curious Case of Neural Text Degeneration (top-p)](https://arxiv.org/abs/1904.09751)
-- [Anthropic: Context windows (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/context-windows)
-- [Anthropic: Token counting (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/token-counting)
-- [OpenAI: tiktoken](https://github.com/openai/tiktoken)
 
 ---
 

@@ -280,64 +280,6 @@ A avaliação de **trajetória** (*trajectory evaluation*) olha a sequência int
 | Agência excessiva | Agente com mais permissão ou autonomia que a tarefa exige |
 | Avaliação de trajetória | Avaliar a sequência de passos do agente, e não só a resposta final |
 
-### Teste seu entendimento
-
-Tente responder antes de abrir a resposta. Cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
-
-**1. Num agente com tool use, quem executa a ferramenta?**
-
-- A) O servidor do fornecedor do modelo, sempre
-- B) A aplicação, depois que o modelo devolve um pedido estruturado
-- C) O próprio modelo
-- D) O usuário final
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: B.** O modelo só pede ("chame consultar_status_rede com este CEP"). A aplicação executa e devolve o resultado, e é aí que entram permissões e validação.
-
-- **A)** Algumas ferramentas rodam no fornecedor, mas no padrão geral quem executa é a aplicação.
-- **C)** O modelo não executa código nem acessa sistemas. Ele gera texto, incluindo o pedido.
-- **D)** O usuário pode aprovar uma ação, mas não é quem executa a ferramenta.
-
-</details>
-
-**2. No servidor MCP da seção 6, o que o modelo usa para decidir quando chamar consultar_status_rede?**
-
-- A) O número da porta do servidor
-- B) A descrição da ferramenta, que vem da docstring
-- C) O nome do arquivo Python
-- D) O tamanho do retorno
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: B.** A docstring vira a descrição que o host mostra ao modelo. O cliente de teste mostrou exatamente esse texto. Descrição ruim gera chamada na hora errada.
-
-- **A)** O servidor rodou por stdio, sem porta, e de todo modo o transporte não influencia a decisão.
-- **C)** O nome do arquivo não chega ao modelo.
-- **D)** O modelo só conhece o retorno depois da chamada.
-
-</details>
-
-**3. Qual é a melhor analogia para o MCP?**
-
-- A) Uma tomada padrão: qualquer assistente compatível conecta a qualquer ferramenta compatível
-- B) Um modelo de linguagem novo
-- C) Um banco vetorial
-- D) Um tipo de fine-tuning
-
-<details>
-<summary>Ver resposta</summary>
-
-**Resposta: A.** O MCP padroniza como hosts e servidores de ferramentas conversam (JSON-RPC). Uma integração serve para vários assistentes.
-
-- **B)** O MCP é um protocolo, não um modelo.
-- **C)** Banco vetorial guarda embeddings (atividade 10). Ele até pode virar um servidor MCP, mas não é o MCP.
-- **D)** O MCP não altera os pesos do modelo.
-
-</details>
-
 ### Fontes
 
 - [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
@@ -350,6 +292,73 @@ Tente responder antes de abrir a resposta. Cada explicação mostra por que a al
 - [OWASP: MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html)
 - [OWASP: Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/)
 - [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
+
+---
+
+## Teste seu entendimento
+
+> [!TIP]
+> Três perguntas para conferir o que ficou da atividade. Tente responder antes de abrir a resposta: cada explicação mostra por que a alternativa certa está certa e por que cada uma das outras falha.
+
+### Pergunta 1
+
+Num agente com tool use, quem executa a ferramenta?
+
+- A) O servidor do fornecedor do modelo, sempre
+- B) A aplicação, depois que o modelo devolve um pedido estruturado
+- C) O próprio modelo
+- D) O usuário final
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: B.** O modelo só pede ("chame consultar_status_rede com este CEP"). A aplicação executa e devolve o resultado, e é aí que entram permissões e validação.
+
+- **A)** Algumas ferramentas rodam no fornecedor, mas no padrão geral quem executa é a aplicação.
+- **C)** O modelo não executa código nem acessa sistemas. Ele gera texto, incluindo o pedido.
+- **D)** O usuário pode aprovar uma ação, mas não é quem executa a ferramenta.
+
+</details>
+
+### Pergunta 2
+
+No servidor MCP da seção 6, o que o modelo usa para decidir quando chamar consultar_status_rede?
+
+- A) O número da porta do servidor
+- B) A descrição da ferramenta, que vem da docstring
+- C) O nome do arquivo Python
+- D) O tamanho do retorno
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: B.** A docstring vira a descrição que o host mostra ao modelo. O cliente de teste mostrou exatamente esse texto. Descrição ruim gera chamada na hora errada.
+
+- **A)** O servidor rodou por stdio, sem porta, e de todo modo o transporte não influencia a decisão.
+- **C)** O nome do arquivo não chega ao modelo.
+- **D)** O modelo só conhece o retorno depois da chamada.
+
+</details>
+
+### Pergunta 3
+
+Qual é a melhor analogia para o MCP?
+
+- A) Uma tomada padrão: qualquer assistente compatível conecta a qualquer ferramenta compatível
+- B) Um modelo de linguagem novo
+- C) Um banco vetorial
+- D) Um tipo de fine-tuning
+
+<details>
+<summary><b>Ver resposta</b></summary>
+
+**Resposta: A.** O MCP padroniza como hosts e servidores de ferramentas conversam (JSON-RPC). Uma integração serve para vários assistentes.
+
+- **B)** O MCP é um protocolo, não um modelo.
+- **C)** Banco vetorial guarda embeddings (atividade 10). Ele até pode virar um servidor MCP, mas não é o MCP.
+- **D)** O MCP não altera os pesos do modelo.
+
+</details>
 
 ---
 
