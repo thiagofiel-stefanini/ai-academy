@@ -124,12 +124,12 @@ Um servidor MCP costuma ser uma "casca" fina em volta de uma API que já existe:
 
 ### 6. Na prática: um servidor MCP mínimo em Python
 
-Código **ilustrativo** (não executado aqui), com o SDK oficial de Python. A consulta à rede é simulada.
+Código **executado**, com o SDK oficial de Python (versão 2.3.0, a atual em nov/2026). A consulta à rede é simulada.
 
 ```python
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
-servidor = FastMCP("monitoramento-rede")
+servidor = MCPServer("monitoramento-rede")
 
 
 @servidor.tool()
@@ -153,6 +153,64 @@ def consultar_status_rede(cep: str) -> dict:
 
 if __name__ == "__main__":
     servidor.run()   # stdio por padrão; também pode rodar em Streamable HTTP
+```
+
+> Na primeira versão desta atividade, o código usava `from mcp.server.fastmcp import FastMCP`. Ao rodar de verdade, o SDK 2.x recusou o import: a classe foi renomeada para `MCPServer`. Ficou como lição: exemplo que nunca rodou pode estar desatualizado sem ninguém perceber. Quem estiver no SDK 1.x continua usando `FastMCP`.
+
+Para testar sem um assistente, escrevi um cliente que faz o papel do host: sobe o servidor por stdio, pede a lista de ferramentas e chama a ferramenta duas vezes. Num assistente real, quem decide a chamada é o modelo; aqui ela é fixa.
+
+```python
+"""Faz o papel do host: sobe o servidor por stdio, lista as ferramentas e chama uma delas.
+Num assistente real, quem decide chamar a ferramenta é o modelo; aqui as chamadas são fixas."""
+import asyncio
+import json
+import sys
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+
+async def main():
+    params = StdioServerParameters(command=sys.executable, args=["servidor_rede.py"])
+    async with stdio_client(params) as (leitura, escrita):
+        async with ClientSession(leitura, escrita) as sessao:
+            await sessao.initialize()
+
+            ferramentas = await sessao.list_tools()
+            for f in ferramentas.tools:
+                print("Ferramenta:", f.name)
+                print("Descrição :", " ".join(f.description.split()))
+                print("Schema    :", json.dumps(f.input_schema, ensure_ascii=False))
+
+            for cep in ("12345-678", "0975"):
+                r = await sessao.call_tool("consultar_status_rede", {"cep": cep})
+                print(f"\nconsultar_status_rede(cep={cep!r})")
+                print(r.content[0].text)
+
+
+asyncio.run(main())
+```
+
+Saída:
+
+```
+Ferramenta: consultar_status_rede
+Descrição : Consulta se há falha ou manutenção na rede da região do cliente. Use quando o cliente relatar queda ou lentidão. Só leitura.
+Schema    : {"properties": {"cep": {"title": "Cep", "type": "string"}}, "required": ["cep"], "type": "object", "title": "consultar_status_redeArguments"}
+
+consultar_status_rede(cep='12345-678')
+{
+  "cep": "12345678",
+  "status": "falha",
+  "descricao": "Falha em equipamento da região",
+  "previsao_normalizacao": "18:00",
+  "incidente": "INC-0420"
+}
+
+consultar_status_rede(cep='0975')
+{
+  "erro": "CEP inválido: informe 8 dígitos."
+}
 ```
 
 Três detalhes que fazem diferença:
