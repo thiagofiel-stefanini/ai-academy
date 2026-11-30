@@ -362,4 +362,4 @@ Qual é a melhor analogia para o MCP?
 
 ---
 
-[← 14 · Guardrails](../14-guardrails/) · [Índice da trilha](../)
+[← 14 · Guardrails](../14-guardrails/) · [Índice da trilha](../) · [16 · Engenharia de harness →](../16-engenharia-de-harness/)

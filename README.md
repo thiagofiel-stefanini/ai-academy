@@ -4,7 +4,7 @@ Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, co
 
 ## Mapa da trilha
 
-![Mapa da trilha: quinze atividades em seis blocos](mapa-da-trilha.png)
+![Mapa da trilha: dezesseis atividades em seis blocos](mapa-da-trilha.png)
 
 ## Atividades
 
@@ -25,6 +25,7 @@ Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, co
 | 13 | Alucinações | [Ver entrega](13-alucinacoes/) | Concluída |
 | 14 | Guardrails | [Ver entrega](14-guardrails/) | Concluída |
 | 15 | Agentes de IA e MCP | [Ver entrega](15-agentes-de-ia-e-mcp/) | Concluída |
+| 16 | Engenharia de harness | [Ver entrega](16-engenharia-de-harness/) | Concluída |
 
 ## Organização
 
