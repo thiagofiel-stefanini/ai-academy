@@ -304,4 +304,4 @@ Os dois anotadores concordaram em só 6 de 10 notas de complexidade. Qual é a a
 
 ---
 
-[← 16 · Engenharia de harness](../16-engenharia-de-harness/) · [Índice da trilha](../)
+[← 16 · Engenharia de harness](../16-engenharia-de-harness/) · [Índice da trilha](../) · [18 · GitHub Copilot no VS Code →](../18-github-copilot-vs-code/)

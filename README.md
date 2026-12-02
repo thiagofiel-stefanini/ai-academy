@@ -4,7 +4,7 @@ Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, co
 
 ## Mapa da trilha
 
-![Mapa da trilha: dezessete atividades em seis blocos](mapa-da-trilha.png)
+![Mapa da trilha: dezoito atividades em seis blocos](mapa-da-trilha.png)
 
 ## Atividades
 
@@ -27,6 +27,7 @@ Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, co
 | 15 | Agentes de IA e MCP | [Ver entrega](15-agentes-de-ia-e-mcp/) | Concluída |
 | 16 | Engenharia de harness | [Ver entrega](16-engenharia-de-harness/) | Concluída |
 | 17 | Jev e Laya na prática: decisões tipadas em agentes | [Ver entrega](17-jev-e-laya-na-pratica/) | Concluída |
+| 18 | GitHub Copilot no VS Code | [Ver entrega](18-github-copilot-vs-code/) | Concluída |
 
 ## Organização
 
