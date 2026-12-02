@@ -321,4 +321,4 @@ O agente pede para rodar `cd pasta; python -m pip install -q pytest 2>&1 | Selec
 
 ---
 
-[← 18 · GitHub Copilot no VS Code](../18-github-copilot-vs-code/) · [Índice da trilha](../)
+[← 18 · GitHub Copilot no VS Code](../18-github-copilot-vs-code/) · [Índice da trilha](../) · [20 · Agent Skills →](../20-agent-skills/)

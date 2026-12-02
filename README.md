@@ -4,7 +4,7 @@ Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, co
 
 ## Mapa da trilha
 
-![Mapa da trilha: dezenove atividades em seis blocos](mapa-da-trilha.png)
+![Mapa da trilha: vinte atividades em seis blocos](mapa-da-trilha.png)
 
 ## Atividades
 
@@ -29,6 +29,7 @@ Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, co
 | 17 | Jev e Laya na prática: decisões tipadas em agentes | [Ver entrega](17-jev-e-laya-na-pratica/) | Concluída |
 | 18 | GitHub Copilot no VS Code | [Ver entrega](18-github-copilot-vs-code/) | Concluída |
 | 19 | Agents no Copilot (modo agente) | [Ver entrega](19-copilot-modo-agente/) | Concluída |
+| 20 | Agent Skills | [Ver entrega](20-agent-skills/) | Concluída |
 
 ## Organização
 
