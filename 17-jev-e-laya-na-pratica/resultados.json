@@ -1,0 +1,1254 @@
+{
+  "ambiente": {
+    "python": "3.13.3",
+    "sistema": "Windows",
+    "laya": "0.5.10",
+    "modelo": "multilingual",
+    "data": "2026-12-01T20:45:09",
+    "versao_perguntas": "218198b7",
+    "versao_politica": "1.0 (236c3e97)",
+    "gabarito": "Thiago (anotado às cegas)"
+  },
+  "duvidas": [
+    {
+      "id": 1,
+      "tipo": "clara",
+      "texto": "Preciso da segunda via da fatura de novembro, perdi o e-mail.",
+      "gabarito": {
+        "categoria": "fatura_pagamento",
+        "urgente": false,
+        "complexidade": 0
+      },
+      "gabarito_claude": {
+        "categoria": "fatura_pagamento",
+        "urgente": false,
+        "complexidade": 0
+      },
+      "ms": 1560,
+      "resumo": {
+        "categoria": "fatura_pagamento",
+        "prob_categoria": 1.0,
+        "segunda_categoria": "suporte_tecnico",
+        "margem_top2": 1.0,
+        "conf_categoria": 1.0,
+        "urgente_noul": 0.098,
+        "urgente_choice": "agora",
+        "prob_agora": 0.71,
+        "complexidade": 1.24,
+        "conf_complexidade": 0.3262,
+        "conf_urgente": 0.9025,
+        "state_tokens": 18,
+        "truncado": false,
+        "modelo_usado": "multilingual"
+      },
+      "decisao": {
+        "caminho": "pessoa",
+        "prioridade": "alta",
+        "motivo": "incerto com risco: as duas perguntas de urgência discordam"
+      },
+      "resposta_completa": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "categoria": {
+            "type": "choice",
+            "choice": "fatura_pagamento",
+            "probabilities": {
+              "fatura_pagamento": 1.0,
+              "suporte_tecnico": 0.0,
+              "cancelamento": 0.0,
+              "cadastro": 0.0,
+              "outros": 0.0
+            },
+            "confidence": 1.0,
+            "answer_confidence": 1.0,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente": {
+            "type": "noul",
+            "noul": 0.0975,
+            "confidence": 0.9025,
+            "answer_confidence": 0.9025,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente_escolha": {
+            "type": "choice",
+            "choice": "agora",
+            "probabilities": {
+              "agora": 0.7096,
+              "pode_esperar": 0.2904
+            },
+            "confidence": 0.1308,
+            "answer_confidence": 0.7096,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "complexidade": {
+            "type": "score",
+            "score": 1.235,
+            "legend": {
+              "0": "Simples: o autoatendimento resolve sozinho",
+              "1": "Média: precisa consultar ou alterar algo em um sistema",
+              "2": "Alta: precisa de análise de uma pessoa"
+            },
+            "probabilities": {
+              "0": 0.0393,
+              "1": 0.6864,
+              "2": 0.2743
+            },
+            "confidence": 0.3262,
+            "answer_confidence": 0.6864,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 326,
+          "output_tokens": 0,
+          "state_tokens": 18,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    },
+    {
+      "id": 2,
+      "tipo": "clara",
+      "texto": "Minha internet está caindo toda hora desde ontem à noite.",
+      "gabarito": {
+        "categoria": "suporte_tecnico",
+        "urgente": true,
+        "complexidade": 1
+      },
+      "gabarito_claude": {
+        "categoria": "suporte_tecnico",
+        "urgente": true,
+        "complexidade": 1
+      },
+      "ms": 1371,
+      "resumo": {
+        "categoria": "suporte_tecnico",
+        "prob_categoria": 0.969,
+        "segunda_categoria": "outros",
+        "margem_top2": 0.956,
+        "conf_categoria": 0.8917,
+        "urgente_noul": 0.743,
+        "urgente_choice": "agora",
+        "prob_agora": 0.997,
+        "complexidade": 0.99,
+        "conf_complexidade": 0.569,
+        "conf_urgente": 0.7432,
+        "state_tokens": 12,
+        "truncado": false,
+        "modelo_usado": "multilingual"
+      },
+      "decisao": {
+        "caminho": "agente_llm",
+        "prioridade": "alta",
+        "motivo": "certeza alta, pedido médio"
+      },
+      "resposta_completa": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "categoria": {
+            "type": "choice",
+            "choice": "suporte_tecnico",
+            "probabilities": {
+              "fatura_pagamento": 0.0034,
+              "suporte_tecnico": 0.9693,
+              "cancelamento": 0.0104,
+              "cadastro": 0.0034,
+              "outros": 0.0134
+            },
+            "confidence": 0.8917,
+            "answer_confidence": 0.9693,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente": {
+            "type": "noul",
+            "noul": 0.7432,
+            "confidence": 0.7432,
+            "answer_confidence": 0.7432,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente_escolha": {
+            "type": "choice",
+            "choice": "agora",
+            "probabilities": {
+              "agora": 0.9972,
+              "pode_esperar": 0.0028
+            },
+            "confidence": 0.9719,
+            "answer_confidence": 0.9972,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "complexidade": {
+            "type": "score",
+            "score": 0.9949,
+            "legend": {
+              "0": "Simples: o autoatendimento resolve sozinho",
+              "1": "Média: precisa consultar ou alterar algo em um sistema",
+              "2": "Alta: precisa de análise de uma pessoa"
+            },
+            "probabilities": {
+              "0": 0.067,
+              "1": 0.8711,
+              "2": 0.0619
+            },
+            "confidence": 0.569,
+            "answer_confidence": 0.8711,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 302,
+          "output_tokens": 0,
+          "state_tokens": 12,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    },
+    {
+      "id": 3,
+      "tipo": "clara",
+      "texto": "Quero cancelar meu plano, vou me mudar para outra cidade no mês que vem.",
+      "gabarito": {
+        "categoria": "cancelamento",
+        "urgente": false,
+        "complexidade": 0
+      },
+      "gabarito_claude": {
+        "categoria": "cancelamento",
+        "urgente": false,
+        "complexidade": 1
+      },
+      "ms": 1399,
+      "resumo": {
+        "categoria": "cancelamento",
+        "prob_categoria": 1.0,
+        "segunda_categoria": "fatura_pagamento",
+        "margem_top2": 1.0,
+        "conf_categoria": 0.9999,
+        "urgente_noul": 0.154,
+        "urgente_choice": "agora",
+        "prob_agora": 0.942,
+        "complexidade": 0.91,
+        "conf_complexidade": 0.5829,
+        "conf_urgente": 0.8458,
+        "state_tokens": 17,
+        "truncado": false,
+        "modelo_usado": "multilingual"
+      },
+      "decisao": {
+        "caminho": "pessoa",
+        "prioridade": "alta",
+        "motivo": "incerto com risco: as duas perguntas de urgência discordam"
+      },
+      "resposta_completa": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "categoria": {
+            "type": "choice",
+            "choice": "cancelamento",
+            "probabilities": {
+              "fatura_pagamento": 0.0,
+              "suporte_tecnico": 0.0,
+              "cancelamento": 1.0,
+              "cadastro": 0.0,
+              "outros": 0.0
+            },
+            "confidence": 0.9999,
+            "answer_confidence": 1.0,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente": {
+            "type": "noul",
+            "noul": 0.1542,
+            "confidence": 0.8458,
+            "answer_confidence": 0.8458,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente_escolha": {
+            "type": "choice",
+            "choice": "agora",
+            "probabilities": {
+              "agora": 0.942,
+              "pode_esperar": 0.058
+            },
+            "confidence": 0.6804,
+            "answer_confidence": 0.942,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "complexidade": {
+            "type": "score",
+            "score": 0.9101,
+            "legend": {
+              "0": "Simples: o autoatendimento resolve sozinho",
+              "1": "Média: precisa consultar ou alterar algo em um sistema",
+              "2": "Alta: precisa de análise de uma pessoa"
+            },
+            "probabilities": {
+              "0": 0.1127,
+              "1": 0.8645,
+              "2": 0.0228
+            },
+            "confidence": 0.5829,
+            "answer_confidence": 0.8645,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 322,
+          "output_tokens": 0,
+          "state_tokens": 17,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    },
+    {
+      "id": 4,
+      "tipo": "clara",
+      "texto": "Como faço para trocar o e-mail cadastrado na minha conta?",
+      "gabarito": {
+        "categoria": "cadastro",
+        "urgente": false,
+        "complexidade": 0
+      },
+      "gabarito_claude": {
+        "categoria": "cadastro",
+        "urgente": false,
+        "complexidade": 0
+      },
+      "ms": 1413,
+      "resumo": {
+        "categoria": "cancelamento",
+        "prob_categoria": 0.702,
+        "segunda_categoria": "suporte_tecnico",
+        "margem_top2": 0.578,
+        "conf_categoria": 0.3984,
+        "urgente_noul": 0.052,
+        "urgente_choice": "agora",
+        "prob_agora": 0.589,
+        "complexidade": 0.96,
+        "conf_complexidade": 0.5478,
+        "conf_urgente": 0.9482,
+        "state_tokens": 14,
+        "truncado": false,
+        "modelo_usado": "multilingual"
+      },
+      "decisao": {
+        "caminho": "pessoa",
+        "prioridade": "alta",
+        "motivo": "incerto com risco: confiança baixa (0.40); as duas perguntas de urgência discordam"
+      },
+      "resposta_completa": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "categoria": {
+            "type": "choice",
+            "choice": "cancelamento",
+            "probabilities": {
+              "fatura_pagamento": 0.0146,
+              "suporte_tecnico": 0.1243,
+              "cancelamento": 0.7021,
+              "cadastro": 0.0627,
+              "outros": 0.0962
+            },
+            "confidence": 0.3984,
+            "answer_confidence": 0.7021,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente": {
+            "type": "noul",
+            "noul": 0.0518,
+            "confidence": 0.9482,
+            "answer_confidence": 0.9482,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente_escolha": {
+            "type": "choice",
+            "choice": "agora",
+            "probabilities": {
+              "agora": 0.5888,
+              "pode_esperar": 0.4112
+            },
+            "confidence": 0.0229,
+            "answer_confidence": 0.5888,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "complexidade": {
+            "type": "score",
+            "score": 0.9628,
+            "legend": {
+              "0": "Simples: o autoatendimento resolve sozinho",
+              "1": "Média: precisa consultar ou alterar algo em um sistema",
+              "2": "Alta: precisa de análise de uma pessoa"
+            },
+            "probabilities": {
+              "0": 0.0886,
+              "1": 0.8601,
+              "2": 0.0513
+            },
+            "confidence": 0.5478,
+            "answer_confidence": 0.8601,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 310,
+          "output_tokens": 0,
+          "state_tokens": 14,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    },
+    {
+      "id": 5,
+      "tipo": "clara",
+      "texto": "Vocês atendem no sábado à tarde?",
+      "gabarito": {
+        "categoria": "outros",
+        "urgente": false,
+        "complexidade": 0
+      },
+      "gabarito_claude": {
+        "categoria": "outros",
+        "urgente": false,
+        "complexidade": 0
+      },
+      "ms": 1423,
+      "resumo": {
+        "categoria": "cancelamento",
+        "prob_categoria": 0.947,
+        "segunda_categoria": "outros",
+        "margem_top2": 0.913,
+        "conf_categoria": 0.8412,
+        "urgente_noul": 0.014,
+        "urgente_choice": "pode_esperar",
+        "prob_agora": 0.385,
+        "complexidade": 0.87,
+        "conf_complexidade": 0.4921,
+        "conf_urgente": 0.9859,
+        "state_tokens": 9,
+        "truncado": false,
+        "modelo_usado": "multilingual"
+      },
+      "decisao": {
+        "caminho": "agente_llm",
+        "prioridade": "normal",
+        "motivo": "certeza alta, pedido médio"
+      },
+      "resposta_completa": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "categoria": {
+            "type": "choice",
+            "choice": "cancelamento",
+            "probabilities": {
+              "fatura_pagamento": 0.0055,
+              "suporte_tecnico": 0.0114,
+              "cancelamento": 0.9474,
+              "cadastro": 0.0013,
+              "outros": 0.0345
+            },
+            "confidence": 0.8412,
+            "answer_confidence": 0.9474,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente": {
+            "type": "noul",
+            "noul": 0.0141,
+            "confidence": 0.9859,
+            "answer_confidence": 0.9859,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente_escolha": {
+            "type": "choice",
+            "choice": "pode_esperar",
+            "probabilities": {
+              "agora": 0.3852,
+              "pode_esperar": 0.6148
+            },
+            "confidence": 0.0384,
+            "answer_confidence": 0.6148,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "complexidade": {
+            "type": "score",
+            "score": 0.8726,
+            "legend": {
+              "0": "Simples: o autoatendimento resolve sozinho",
+              "1": "Média: precisa consultar ou alterar algo em um sistema",
+              "2": "Alta: precisa de análise de uma pessoa"
+            },
+            "probabilities": {
+              "0": 0.156,
+              "1": 0.8154,
+              "2": 0.0286
+            },
+            "confidence": 0.4921,
+            "answer_confidence": 0.8154,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 290,
+          "output_tokens": 0,
+          "state_tokens": 9,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    },
+    {
+      "id": 6,
+      "tipo": "clara",
+      "texto": "Estou sem internet nenhuma, trabalho de casa e tenho uma reunião importante daqui a uma hora!",
+      "gabarito": {
+        "categoria": "suporte_tecnico",
+        "urgente": true,
+        "complexidade": 2
+      },
+      "gabarito_claude": {
+        "categoria": "suporte_tecnico",
+        "urgente": true,
+        "complexidade": 1
+      },
+      "ms": 1515,
+      "resumo": {
+        "categoria": "cancelamento",
+        "prob_categoria": 0.529,
+        "segunda_categoria": "outros",
+        "margem_top2": 0.299,
+        "conf_categoria": 0.3035,
+        "urgente_noul": 0.236,
+        "urgente_choice": "agora",
+        "prob_agora": 0.985,
+        "complexidade": 1.0,
+        "conf_complexidade": 0.4936,
+        "conf_urgente": 0.7635,
+        "state_tokens": 18,
+        "truncado": false,
+        "modelo_usado": "multilingual"
+      },
+      "decisao": {
+        "caminho": "pessoa",
+        "prioridade": "alta",
+        "motivo": "incerto com risco: categoria dividida (cancelamento x outros, margem 0.30); confiança baixa (0.30); as duas perguntas de urgência discordam"
+      },
+      "resposta_completa": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "categoria": {
+            "type": "choice",
+            "choice": "cancelamento",
+            "probabilities": {
+              "fatura_pagamento": 0.0221,
+              "suporte_tecnico": 0.2121,
+              "cancelamento": 0.5292,
+              "cadastro": 0.0066,
+              "outros": 0.2301
+            },
+            "confidence": 0.3035,
+            "answer_confidence": 0.5292,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente": {
+            "type": "noul",
+            "noul": 0.2365,
+            "confidence": 0.7635,
+            "answer_confidence": 0.7635,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente_escolha": {
+            "type": "choice",
+            "choice": "agora",
+            "probabilities": {
+              "agora": 0.9851,
+              "pode_esperar": 0.0149
+            },
+            "confidence": 0.8883,
+            "answer_confidence": 0.9851,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "complexidade": {
+            "type": "score",
+            "score": 1.0023,
+            "legend": {
+              "0": "Simples: o autoatendimento resolve sozinho",
+              "1": "Média: precisa consultar ou alterar algo em um sistema",
+              "2": "Alta: precisa de análise de uma pessoa"
+            },
+            "probabilities": {
+              "0": 0.0801,
+              "1": 0.8375,
+              "2": 0.0824
+            },
+            "confidence": 0.4936,
+            "answer_confidence": 0.8375,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 326,
+          "output_tokens": 0,
+          "state_tokens": 18,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    },
+    {
+      "id": 7,
+      "tipo": "difícil: duas intenções",
+      "texto": "Paguei a fatura ontem pelo Pix e ainda aparece em aberto. Se cobrarem juros, vou cancelar.",
+      "gabarito": {
+        "categoria": "fatura_pagamento",
+        "urgente": true,
+        "complexidade": 2
+      },
+      "gabarito_claude": {
+        "categoria": "fatura_pagamento",
+        "urgente": true,
+        "complexidade": 1
+      },
+      "ms": 1596,
+      "resumo": {
+        "categoria": "fatura_pagamento",
+        "prob_categoria": 1.0,
+        "segunda_categoria": "suporte_tecnico",
+        "margem_top2": 1.0,
+        "conf_categoria": 1.0,
+        "urgente_noul": 0.25,
+        "urgente_choice": "agora",
+        "prob_agora": 0.937,
+        "complexidade": 0.93,
+        "conf_complexidade": 0.3972,
+        "conf_urgente": 0.7503,
+        "state_tokens": 24,
+        "truncado": false,
+        "modelo_usado": "multilingual"
+      },
+      "decisao": {
+        "caminho": "pessoa",
+        "prioridade": "alta",
+        "motivo": "incerto com risco: as duas perguntas de urgência discordam"
+      },
+      "resposta_completa": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "categoria": {
+            "type": "choice",
+            "choice": "fatura_pagamento",
+            "probabilities": {
+              "fatura_pagamento": 1.0,
+              "suporte_tecnico": 0.0,
+              "cancelamento": 0.0,
+              "cadastro": 0.0,
+              "outros": 0.0
+            },
+            "confidence": 1.0,
+            "answer_confidence": 1.0,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente": {
+            "type": "noul",
+            "noul": 0.2497,
+            "confidence": 0.7503,
+            "answer_confidence": 0.7503,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente_escolha": {
+            "type": "choice",
+            "choice": "agora",
+            "probabilities": {
+              "agora": 0.9373,
+              "pode_esperar": 0.0627
+            },
+            "confidence": 0.662,
+            "answer_confidence": 0.9373,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "complexidade": {
+            "type": "score",
+            "score": 0.9301,
+            "legend": {
+              "0": "Simples: o autoatendimento resolve sozinho",
+              "1": "Média: precisa consultar ou alterar algo em um sistema",
+              "2": "Alta: precisa de análise de uma pessoa"
+            },
+            "probabilities": {
+              "0": 0.1435,
+              "1": 0.7829,
+              "2": 0.0736
+            },
+            "confidence": 0.3972,
+            "answer_confidence": 0.7829,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 350,
+          "output_tokens": 0,
+          "state_tokens": 24,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    },
+    {
+      "id": 8,
+      "tipo": "difícil: ironia",
+      "texto": "Parabéns pelo serviço, terceira vez no mês que fico sem sinal. Excelente trabalho.",
+      "gabarito": {
+        "categoria": "suporte_tecnico",
+        "urgente": true,
+        "complexidade": 2
+      },
+      "gabarito_claude": {
+        "categoria": "suporte_tecnico",
+        "urgente": true,
+        "complexidade": 2
+      },
+      "ms": 1383,
+      "resumo": {
+        "categoria": "cancelamento",
+        "prob_categoria": 0.387,
+        "segunda_categoria": "fatura_pagamento",
+        "margem_top2": 0.048,
+        "conf_categoria": 0.2365,
+        "urgente_noul": 0.352,
+        "urgente_choice": "pode_esperar",
+        "prob_agora": 0.223,
+        "complexidade": 0.94,
+        "conf_complexidade": 0.4823,
+        "conf_urgente": 0.6482,
+        "state_tokens": 17,
+        "truncado": false,
+        "modelo_usado": "multilingual"
+      },
+      "decisao": {
+        "caminho": "pessoa",
+        "prioridade": "normal",
+        "motivo": "incerto com risco: categoria dividida (cancelamento x fatura_pagamento, margem 0.05); confiança baixa (0.24); urgência em dúvida (0.35)"
+      },
+      "resposta_completa": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "categoria": {
+            "type": "choice",
+            "choice": "cancelamento",
+            "probabilities": {
+              "fatura_pagamento": 0.3389,
+              "suporte_tecnico": 0.228,
+              "cancelamento": 0.387,
+              "cadastro": 0.005,
+              "outros": 0.0411
+            },
+            "confidence": 0.2365,
+            "answer_confidence": 0.387,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente": {
+            "type": "noul",
+            "noul": 0.3518,
+            "confidence": 0.6482,
+            "answer_confidence": 0.6482,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente_escolha": {
+            "type": "choice",
+            "choice": "pode_esperar",
+            "probabilities": {
+              "agora": 0.2232,
+              "pode_esperar": 0.7768
+            },
+            "confidence": 0.234,
+            "answer_confidence": 0.7768,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "complexidade": {
+            "type": "score",
+            "score": 0.9425,
+            "legend": {
+              "0": "Simples: o autoatendimento resolve sozinho",
+              "1": "Média: precisa consultar ou alterar algo em um sistema",
+              "2": "Alta: precisa de análise de uma pessoa"
+            },
+            "probabilities": {
+              "0": 0.1148,
+              "1": 0.8279,
+              "2": 0.0573
+            },
+            "confidence": 0.4823,
+            "answer_confidence": 0.8279,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 322,
+          "output_tokens": 0,
+          "state_tokens": 17,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    },
+    {
+      "id": 9,
+      "tipo": "difícil: sem contexto",
+      "texto": "não funciona",
+      "gabarito": {
+        "categoria": "suporte_tecnico",
+        "urgente": false,
+        "complexidade": 1
+      },
+      "gabarito_claude": {
+        "categoria": "outros",
+        "urgente": false,
+        "complexidade": 1
+      },
+      "ms": 1299,
+      "resumo": {
+        "categoria": "cancelamento",
+        "prob_categoria": 0.989,
+        "segunda_categoria": "outros",
+        "margem_top2": 0.984,
+        "conf_categoria": 0.956,
+        "urgente_noul": 0.155,
+        "urgente_choice": "agora",
+        "prob_agora": 0.548,
+        "complexidade": 0.9,
+        "conf_complexidade": 0.5463,
+        "conf_urgente": 0.8454,
+        "state_tokens": 2,
+        "truncado": false,
+        "modelo_usado": "multilingual"
+      },
+      "decisao": {
+        "caminho": "perguntar",
+        "prioridade": "alta",
+        "motivo": "mensagem curta demais para decidir"
+      },
+      "resposta_completa": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "categoria": {
+            "type": "choice",
+            "choice": "cancelamento",
+            "probabilities": {
+              "fatura_pagamento": 0.0009,
+              "suporte_tecnico": 0.0044,
+              "cancelamento": 0.9892,
+              "cadastro": 0.0004,
+              "outros": 0.0051
+            },
+            "confidence": 0.956,
+            "answer_confidence": 0.9892,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente": {
+            "type": "noul",
+            "noul": 0.1546,
+            "confidence": 0.8454,
+            "answer_confidence": 0.8454,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente_escolha": {
+            "type": "choice",
+            "choice": "agora",
+            "probabilities": {
+              "agora": 0.5484,
+              "pode_esperar": 0.4516
+            },
+            "confidence": 0.0068,
+            "answer_confidence": 0.5484,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "complexidade": {
+            "type": "score",
+            "score": 0.8961,
+            "legend": {
+              "0": "Simples: o autoatendimento resolve sozinho",
+              "1": "Média: precisa consultar ou alterar algo em um sistema",
+              "2": "Alta: precisa de análise de uma pessoa"
+            },
+            "probabilities": {
+              "0": 0.129,
+              "1": 0.8458,
+              "2": 0.0251
+            },
+            "confidence": 0.5463,
+            "answer_confidence": 0.8458,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 262,
+          "output_tokens": 0,
+          "state_tokens": 2,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    },
+    {
+      "id": 10,
+      "tipo": "difícil: urgência implícita",
+      "texto": "A fatura vence hoje e o boleto que chegou está com o código de barras errado.",
+      "gabarito": {
+        "categoria": "fatura_pagamento",
+        "urgente": true,
+        "complexidade": 2
+      },
+      "gabarito_claude": {
+        "categoria": "fatura_pagamento",
+        "urgente": true,
+        "complexidade": 1
+      },
+      "ms": 1368,
+      "resumo": {
+        "categoria": "fatura_pagamento",
+        "prob_categoria": 1.0,
+        "segunda_categoria": "suporte_tecnico",
+        "margem_top2": 1.0,
+        "conf_categoria": 1.0,
+        "urgente_noul": 0.224,
+        "urgente_choice": "agora",
+        "prob_agora": 0.985,
+        "complexidade": 0.91,
+        "conf_complexidade": 0.5751,
+        "conf_urgente": 0.7757,
+        "state_tokens": 18,
+        "truncado": false,
+        "modelo_usado": "multilingual"
+      },
+      "decisao": {
+        "caminho": "pessoa",
+        "prioridade": "alta",
+        "motivo": "incerto com risco: as duas perguntas de urgência discordam"
+      },
+      "resposta_completa": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "categoria": {
+            "type": "choice",
+            "choice": "fatura_pagamento",
+            "probabilities": {
+              "fatura_pagamento": 1.0,
+              "suporte_tecnico": 0.0,
+              "cancelamento": 0.0,
+              "cadastro": 0.0,
+              "outros": 0.0
+            },
+            "confidence": 1.0,
+            "answer_confidence": 1.0,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente": {
+            "type": "noul",
+            "noul": 0.2243,
+            "confidence": 0.7757,
+            "answer_confidence": 0.7757,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "urgente_escolha": {
+            "type": "choice",
+            "choice": "agora",
+            "probabilities": {
+              "agora": 0.9847,
+              "pode_esperar": 0.0153
+            },
+            "confidence": 0.8858,
+            "answer_confidence": 0.9847,
+            "action": {
+              "act_probability": 1.0
+            }
+          },
+          "complexidade": {
+            "type": "score",
+            "score": 0.9129,
+            "legend": {
+              "0": "Simples: o autoatendimento resolve sozinho",
+              "1": "Média: precisa consultar ou alterar algo em um sistema",
+              "2": "Alta: precisa de análise de uma pessoa"
+            },
+            "probabilities": {
+              "0": 0.1124,
+              "1": 0.8622,
+              "2": 0.0254
+            },
+            "confidence": 0.5751,
+            "answer_confidence": 0.8622,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 326,
+          "output_tokens": 0,
+          "state_tokens": 18,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    }
+  ],
+  "extra_state_com_contexto": {
+    "state": {
+      "mensagem": "Preciso da segunda via da fatura de novembro, perdi o e-mail.",
+      "status_fatura": "em aberto, vence hoje",
+      "canal": "chat"
+    },
+    "resumo": {
+      "categoria": "fatura_pagamento",
+      "prob_categoria": 0.998,
+      "segunda_categoria": "outros",
+      "margem_top2": 0.997,
+      "conf_categoria": 0.9906,
+      "urgente_noul": 0.546,
+      "urgente_choice": "agora",
+      "prob_agora": 0.968,
+      "complexidade": 1.13,
+      "conf_complexidade": 0.2279,
+      "conf_urgente": 0.546,
+      "state_tokens": 41,
+      "truncado": false,
+      "modelo_usado": "multilingual"
+    },
+    "resposta_completa": {
+      "model": "laya-rl-agent",
+      "answers": {
+        "categoria": {
+          "type": "choice",
+          "choice": "fatura_pagamento",
+          "probabilities": {
+            "fatura_pagamento": 0.9982,
+            "suporte_tecnico": 0.0004,
+            "cancelamento": 0.0002,
+            "cadastro": 0.0001,
+            "outros": 0.0012
+          },
+          "confidence": 0.9906,
+          "answer_confidence": 0.9982,
+          "action": {
+            "act_probability": 1.0
+          }
+        },
+        "urgente": {
+          "type": "noul",
+          "noul": 0.546,
+          "confidence": 0.546,
+          "answer_confidence": 0.546,
+          "action": {
+            "act_probability": 1.0
+          }
+        },
+        "urgente_escolha": {
+          "type": "choice",
+          "choice": "agora",
+          "probabilities": {
+            "agora": 0.9684,
+            "pode_esperar": 0.0316
+          },
+          "confidence": 0.7976,
+          "answer_confidence": 0.9684,
+          "action": {
+            "act_probability": 1.0
+          }
+        },
+        "complexidade": {
+          "type": "score",
+          "score": 1.1265,
+          "legend": {
+            "0": "Simples: o autoatendimento resolve sozinho",
+            "1": "Média: precisa consultar ou alterar algo em um sistema",
+            "2": "Alta: precisa de análise de uma pessoa"
+          },
+          "probabilities": {
+            "0": 0.1052,
+            "1": 0.6631,
+            "2": 0.2317
+          },
+          "confidence": 0.2279,
+          "answer_confidence": 0.6631,
+          "action": {
+            "act_probability": 1.0
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 418,
+        "output_tokens": 0,
+        "state_tokens": 41,
+        "state_tokens_dropped": 0,
+        "truncated": false,
+        "truncated_questions": []
+      },
+      "routing": {
+        "model": "multilingual",
+        "repo": "convaiinnovations/laya/multilingual",
+        "reason": "explicit model='multilingual'",
+        "detection": null,
+        "workflow": null
+      }
+    }
+  }
+}

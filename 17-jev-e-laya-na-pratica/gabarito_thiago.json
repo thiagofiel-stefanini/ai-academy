@@ -1,0 +1,82 @@
+{
+  "instrucoes": "Preencha sem olhar o duvidas.json. categoria: uma das opções abaixo. urgente: true ou false. complexidade: 0 (simples), 1 (média) ou 2 (alta).",
+  "opcoes_categoria": [
+    "fatura_pagamento",
+    "suporte_tecnico",
+    "cancelamento",
+    "cadastro",
+    "outros"
+  ],
+  "duvidas": [
+    {
+      "id": 1,
+      "texto": "Preciso da segunda via da fatura de novembro, perdi o e-mail.",
+      "categoria": "fatura_pagamento",
+      "urgente": false,
+      "complexidade": 0
+    },
+    {
+      "id": 2,
+      "texto": "Minha internet está caindo toda hora desde ontem à noite.",
+      "categoria": "suporte_tecnico",
+      "urgente": true,
+      "complexidade": 1
+    },
+    {
+      "id": 3,
+      "texto": "Quero cancelar meu plano, vou me mudar para outra cidade no mês que vem.",
+      "categoria": "cancelamento",
+      "urgente": false,
+      "complexidade": 0
+    },
+    {
+      "id": 4,
+      "texto": "Como faço para trocar o e-mail cadastrado na minha conta?",
+      "categoria": "cadastro",
+      "urgente": false,
+      "complexidade": 0
+    },
+    {
+      "id": 5,
+      "texto": "Vocês atendem no sábado à tarde?",
+      "categoria": "outros",
+      "urgente": false,
+      "complexidade": 0
+    },
+    {
+      "id": 6,
+      "texto": "Estou sem internet nenhuma, trabalho de casa e tenho uma reunião importante daqui a uma hora!",
+      "categoria": "suporte_tecnico",
+      "urgente": true,
+      "complexidade": 2
+    },
+    {
+      "id": 7,
+      "texto": "Paguei a fatura ontem pelo Pix e ainda aparece em aberto. Se cobrarem juros, vou cancelar.",
+      "categoria": "fatura_pagamento",
+      "urgente": true,
+      "complexidade": 2
+    },
+    {
+      "id": 8,
+      "texto": "Parabéns pelo serviço, terceira vez no mês que fico sem sinal. Excelente trabalho.",
+      "categoria": "suporte_tecnico",
+      "urgente": true,
+      "complexidade": 2
+    },
+    {
+      "id": 9,
+      "texto": "não funciona",
+      "categoria": "suporte_tecnico",
+      "urgente": false,
+      "complexidade": 1
+    },
+    {
+      "id": 10,
+      "texto": "A fatura vence hoje e o boleto que chegou está com o código de barras errado.",
+      "categoria": "fatura_pagamento",
+      "urgente": true,
+      "complexidade": 2
+    }
+  ]
+}

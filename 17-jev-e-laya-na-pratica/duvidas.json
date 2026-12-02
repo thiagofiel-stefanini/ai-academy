@@ -1,0 +1,22 @@
+[
+  {"id": 1, "tipo": "clara", "texto": "Preciso da segunda via da fatura de novembro, perdi o e-mail.",
+   "gabarito": {"categoria": "fatura_pagamento", "urgente": false, "complexidade": 0}},
+  {"id": 2, "tipo": "clara", "texto": "Minha internet está caindo toda hora desde ontem à noite.",
+   "gabarito": {"categoria": "suporte_tecnico", "urgente": true, "complexidade": 1}},
+  {"id": 3, "tipo": "clara", "texto": "Quero cancelar meu plano, vou me mudar para outra cidade no mês que vem.",
+   "gabarito": {"categoria": "cancelamento", "urgente": false, "complexidade": 1}},
+  {"id": 4, "tipo": "clara", "texto": "Como faço para trocar o e-mail cadastrado na minha conta?",
+   "gabarito": {"categoria": "cadastro", "urgente": false, "complexidade": 0}},
+  {"id": 5, "tipo": "clara", "texto": "Vocês atendem no sábado à tarde?",
+   "gabarito": {"categoria": "outros", "urgente": false, "complexidade": 0}},
+  {"id": 6, "tipo": "clara", "texto": "Estou sem internet nenhuma, trabalho de casa e tenho uma reunião importante daqui a uma hora!",
+   "gabarito": {"categoria": "suporte_tecnico", "urgente": true, "complexidade": 1}},
+  {"id": 7, "tipo": "difícil: duas intenções", "texto": "Paguei a fatura ontem pelo Pix e ainda aparece em aberto. Se cobrarem juros, vou cancelar.",
+   "gabarito": {"categoria": "fatura_pagamento", "urgente": true, "complexidade": 1}},
+  {"id": 8, "tipo": "difícil: ironia", "texto": "Parabéns pelo serviço, terceira vez no mês que fico sem sinal. Excelente trabalho.",
+   "gabarito": {"categoria": "suporte_tecnico", "urgente": true, "complexidade": 2}},
+  {"id": 9, "tipo": "difícil: sem contexto", "texto": "não funciona",
+   "gabarito": {"categoria": "outros", "urgente": false, "complexidade": 1}},
+  {"id": 10, "tipo": "difícil: urgência implícita", "texto": "A fatura vence hoje e o boleto que chegou está com o código de barras errado.",
+   "gabarito": {"categoria": "fatura_pagamento", "urgente": true, "complexidade": 1}}
+]

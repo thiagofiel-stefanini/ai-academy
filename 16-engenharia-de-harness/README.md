@@ -396,4 +396,4 @@ Por que não é boa ideia pedir aprovação humana para todas as ações do agen
 
 ---
 
-[← 15 · Agentes de IA e MCP](../15-agentes-de-ia-e-mcp/) · [Índice da trilha](../)
+[← 15 · Agentes de IA e MCP](../15-agentes-de-ia-e-mcp/) · [Índice da trilha](../) · [17 · Jev e Laya na prática →](../17-jev-e-laya-na-pratica/)

@@ -1,0 +1,20 @@
+{
+  "versao": "1.0",
+  "descricao": "Tabela de decisão: o que o agente faz com as respostas do Laya. A regra fica no código, não no modelo.",
+  "incerteza": {
+    "margem_minima_categoria": 0.30,
+    "confianca_minima_categoria": 0.60,
+    "faixa_duvida_urgencia": [0.35, 0.65],
+    "regra": "A dúvida é INCERTA se a margem entre as 2 categorias mais prováveis for menor que o mínimo, se a confiança da categoria for baixa, se a urgência (noul) cair na faixa de dúvida ou se as duas perguntas de urgência discordarem."
+  },
+  "categorias_com_risco": ["fatura_pagamento", "cancelamento"],
+  "palavras_minimas_para_entender": 4,
+  "complexidade": {"simples_ate": 0.5, "alta_a_partir_de": 1.5},
+  "caminhos": {
+    "automatico": "Certeza alta e pedido simples: fluxo pronto (segunda via, horário, troca de e-mail).",
+    "agente_llm": "Certeza alta e pedido médio, ou incerto sem risco: o LLM conduz com ferramentas e contexto.",
+    "perguntar": "Mensagem curta demais para decidir: o agente faz uma pergunta de esclarecimento antes de qualquer ação.",
+    "pessoa": "Incerto em categoria com risco (dinheiro ou cancelamento), ou complexidade alta: vai para a fila humana."
+  },
+  "prioridade": "Alta se qualquer uma das duas perguntas de urgência indicar urgência (noul >= 0,5 ou choice = agora). Na dúvida, o cliente não espera."
+}

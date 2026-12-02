@@ -1,0 +1,34 @@
+{
+  "categoria": {
+    "type": "choice",
+    "instructions": "Qual é o assunto principal da mensagem do cliente?",
+    "criteria": {
+      "fatura_pagamento": "Fatura, boleto, segunda via, cobrança, pagamento, juros ou estorno",
+      "suporte_tecnico": "Internet, sinal, conexão, equipamento, lentidão ou queda",
+      "cancelamento": "O cliente quer cancelar o serviço ou trocar de operadora",
+      "cadastro": "Dados pessoais, e-mail, endereço, titularidade ou senha",
+      "outros": "Qualquer outro assunto, ou mensagem sem informação suficiente"
+    }
+  },
+  "urgente": {
+    "type": "noul",
+    "instructions": "O cliente precisa de solução imediata, porque há prejuízo, prazo curto ou serviço essencial parado?"
+  },
+  "urgente_escolha": {
+    "type": "choice",
+    "instructions": "Quanto tempo esse atendimento pode esperar?",
+    "criteria": {
+      "agora": "Precisa ser resolvido imediatamente: há prejuízo, prazo curto ou serviço essencial parado",
+      "pode_esperar": "Pode seguir o prazo normal de atendimento"
+    }
+  },
+  "complexidade": {
+    "type": "score",
+    "instructions": "Qual o esforço para resolver o pedido?",
+    "criteria": [
+      "Simples: o autoatendimento resolve sozinho",
+      "Média: precisa consultar ou alterar algo em um sistema",
+      "Alta: precisa de análise de uma pessoa"
+    ]
+  }
+}
