@@ -231,4 +231,4 @@ Para que serve o arquivo `.github/copilot-instructions.md`?
 
 ---
 
-[← 17 · Jev e Laya na prática](../17-jev-e-laya-na-pratica/) · [Índice da trilha](../)
+[← 17 · Jev e Laya na prática](../17-jev-e-laya-na-pratica/) · [Índice da trilha](../) · [19 · Agents no Copilot →](../19-copilot-modo-agente/)
