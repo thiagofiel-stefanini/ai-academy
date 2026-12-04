@@ -14,6 +14,10 @@ Extras do experimento:
   - a urgência é perguntada de dois jeitos (noul e choice), para testar o aviso da
     documentação de que o noul pode ser enganado pelos rótulos;
   - a dúvida 1 roda também com contexto no state, para ver se a decisão muda.
+
+Estrutura: as funções de decisão ficam no topo e não dependem do Laya nem do modelo,
+então podem ser importadas e testadas (veja test_classificar.py). A execução do
+experimento fica em main(), chamada só quando o arquivo é rodado como script.
 """
 import os
 os.environ.setdefault("USE_TF", "0")
@@ -29,35 +33,19 @@ from datetime import datetime
 from importlib.metadata import version
 from pathlib import Path
 
-from laya import Router
-
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")   # o terminal do Windows nem sempre usa UTF-8
-
 PASTA = Path(__file__).parent
 MODELO = "multilingual"          # as dúvidas estão em português
 NIVEIS = ["simples", "média", "alta"]
 
-perguntas = json.loads((PASTA / "perguntas.json").read_text(encoding="utf-8"))
-duvidas = json.loads((PASTA / "duvidas.json").read_text(encoding="utf-8"))
-politica = json.loads((PASTA / "politica_de_decisao.json").read_text(encoding="utf-8"))
+
+def carregar_json(nome: str):
+    """Lê um arquivo JSON da pasta da atividade."""
+    return json.loads((PASTA / nome).read_text(encoding="utf-8"))
 
 
-def versao_arquivo(nome):
+def versao_arquivo(nome: str) -> str:
     """Impressão digital curta do arquivo: se mudar uma vírgula, muda o código."""
     return hashlib.sha1((PASTA / nome).read_bytes()).hexdigest()[:8]
-
-
-# gabarito oficial = o do Thiago (anotador humano), se estiver completo
-gab_claude = {d["id"]: d["gabarito"] for d in duvidas}
-gab_oficial, fonte_gabarito = gab_claude, "sugerido pelo Claude (gabarito_thiago.json ainda vazio)"
-arq_thiago = PASTA / "gabarito_thiago.json"
-if arq_thiago.exists():
-    gt = {x["id"]: x for x in json.loads(arq_thiago.read_text(encoding="utf-8"))["duvidas"]}
-    if all(x["categoria"] and x["urgente"] is not None and x["complexidade"] is not None for x in gt.values()):
-        gab_oficial = {i: {"categoria": x["categoria"], "urgente": x["urgente"], "complexidade": x["complexidade"]}
-                       for i, x in gt.items()}
-        fonte_gabarito = "Thiago (anotado às cegas)"
 
 
 def pegar(d, *chaves, padrao=None):
@@ -68,7 +56,8 @@ def pegar(d, *chaves, padrao=None):
     return padrao
 
 
-def resumir(r):
+def resumir(r: dict) -> dict:
+    """Extrai da resposta completa do Laya os campos usados na decisão e nas tabelas."""
     a = r.get("answers", {})
     cat, urg, urg2, cpx = a.get("categoria", {}), a.get("urgente", {}), a.get("urgente_escolha", {}), a.get("complexidade", {})
     probs = pegar(cat, "probabilities", "probs", "distribution", padrao={}) or {}
@@ -93,8 +82,8 @@ def resumir(r):
     }
 
 
-def decidir_caminho(s, texto):
-    """Aplica a politica_de_decisao.json. Devolve (caminho, prioridade, motivo)."""
+def decidir_caminho(s: dict, texto: str, politica: dict) -> tuple[str, str, str]:
+    """Aplica a política de decisão ao resumo do Laya. Devolve (caminho, prioridade, motivo)."""
     inc = politica["incerteza"]
     motivos = []
     if s["margem_top2"] is not None and s["margem_top2"] < inc["margem_minima_categoria"]:
@@ -122,79 +111,110 @@ def decidir_caminho(s, texto):
     return "agente_llm", prioridade, "certeza alta, pedido médio"
 
 
-def nivel(score):
+def nivel(score) -> str:
+    """Converte o score de complexidade (0 a 2) no rótulo simples, média ou alta."""
     return NIVEIS[min(2, max(0, round(score)))] if isinstance(score, (int, float)) else "?"
 
 
-router = Router()
-router.predict("aquecimento", {"x": {"type": "noul", "instructions": "teste"}}, model=MODELO)  # carrega o modelo antes de medir
+def escolher_gabarito(duvidas: list) -> tuple[dict, dict, str]:
+    """Devolve (gabarito_oficial, gabarito_claude, fonte). Vale o do Thiago, se estiver completo."""
+    gab_claude = {d["id"]: d["gabarito"] for d in duvidas}
+    gab_oficial, fonte = gab_claude, "sugerido pelo Claude (gabarito_thiago.json ainda vazio)"
+    arq_thiago = PASTA / "gabarito_thiago.json"
+    if arq_thiago.exists():
+        gt = {x["id"]: x for x in json.loads(arq_thiago.read_text(encoding="utf-8"))["duvidas"]}
+        if all(x["categoria"] and x["urgente"] is not None and x["complexidade"] is not None for x in gt.values()):
+            gab_oficial = {i: {"categoria": x["categoria"], "urgente": x["urgente"], "complexidade": x["complexidade"]}
+                           for i, x in gt.items()}
+            fonte = "Thiago (anotado às cegas)"
+    return gab_oficial, gab_claude, fonte
 
-registros = []
-for d in duvidas:
-    inicio = time.perf_counter()
-    r = router.predict(d["texto"], perguntas, model=MODELO)
-    ms = round((time.perf_counter() - inicio) * 1000)
-    resumo = resumir(r)
-    caminho, prioridade, motivo = decidir_caminho(resumo, d["texto"])
-    registros.append({"id": d["id"], "tipo": d["tipo"], "texto": d["texto"],
-                      "gabarito": gab_oficial[d["id"]], "gabarito_claude": gab_claude[d["id"]],
-                      "ms": ms, "resumo": resumo,
-                      "decisao": {"caminho": caminho, "prioridade": prioridade, "motivo": motivo},
-                      "resposta_completa": r})
 
-# extra: o mesmo pedido da dúvida 1, agora com contexto no state
-d1 = duvidas[0]
-state_ctx = {"mensagem": d1["texto"], "status_fatura": "em aberto, vence hoje", "canal": "chat"}
-r_ctx = router.predict(state_ctx, perguntas, model=MODELO)
+def main() -> None:
+    """Roda o experimento: classifica as dúvidas, grava os resultados e imprime o resumo."""
+    from laya import Router   # import local: só o experimento precisa do Laya e do modelo
 
-saida = {
-    "ambiente": {"python": sys.version.split()[0], "sistema": platform.system(), "laya": version("laya"),
-                 "modelo": MODELO, "data": datetime.now().isoformat(timespec="seconds"),
-                 "versao_perguntas": versao_arquivo("perguntas.json"),
-                 "versao_politica": f"{politica['versao']} ({versao_arquivo('politica_de_decisao.json')})",
-                 "gabarito": fonte_gabarito},
-    "duvidas": registros,
-    "extra_state_com_contexto": {"state": state_ctx, "resumo": resumir(r_ctx), "resposta_completa": r_ctx},
-}
-(PASTA / "resultados.json").write_text(json.dumps(saida, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")   # o terminal do Windows nem sempre usa UTF-8
 
-with open(PASTA / "resultados.csv", "w", newline="", encoding="utf-8-sig") as f:
-    campos = (["id", "tipo", "texto", "ms"] + list(registros[0]["resumo"]) + ["caminho", "prioridade", "motivo"]
-              + ["gab_categoria", "gab_urgente", "gab_complexidade"])
-    w = csv.DictWriter(f, fieldnames=campos, delimiter=";")
-    w.writeheader()
+    perguntas = carregar_json("perguntas.json")
+    duvidas = carregar_json("duvidas.json")
+    politica = carregar_json("politica_de_decisao.json")
+    gab_oficial, gab_claude, fonte_gabarito = escolher_gabarito(duvidas)
+
+    router = Router()
+    router.predict("aquecimento", {"x": {"type": "noul", "instructions": "teste"}}, model=MODELO)  # carrega o modelo antes de medir
+
+    registros = []
+    for d in duvidas:
+        inicio = time.perf_counter()
+        r = router.predict(d["texto"], perguntas, model=MODELO)
+        ms = round((time.perf_counter() - inicio) * 1000)
+        resumo = resumir(r)
+        caminho, prioridade, motivo = decidir_caminho(resumo, d["texto"], politica)
+        registros.append({"id": d["id"], "tipo": d["tipo"], "texto": d["texto"],
+                          "gabarito": gab_oficial[d["id"]], "gabarito_claude": gab_claude[d["id"]],
+                          "ms": ms, "resumo": resumo,
+                          "decisao": {"caminho": caminho, "prioridade": prioridade, "motivo": motivo},
+                          "resposta_completa": r})
+
+    # extra: o mesmo pedido da dúvida 1, agora com contexto no state
+    d1 = duvidas[0]
+    state_ctx = {"mensagem": d1["texto"], "status_fatura": "em aberto, vence hoje", "canal": "chat"}
+    r_ctx = router.predict(state_ctx, perguntas, model=MODELO)
+
+    saida = {
+        "ambiente": {"python": sys.version.split()[0], "sistema": platform.system(), "laya": version("laya"),
+                     "modelo": MODELO, "data": datetime.now().isoformat(timespec="seconds"),
+                     "versao_perguntas": versao_arquivo("perguntas.json"),
+                     "versao_politica": f"{politica['versao']} ({versao_arquivo('politica_de_decisao.json')})",
+                     "gabarito": fonte_gabarito},
+        "duvidas": registros,
+        "extra_state_com_contexto": {"state": state_ctx, "resumo": resumir(r_ctx), "resposta_completa": r_ctx},
+    }
+    (PASTA / "resultados.json").write_text(json.dumps(saida, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+
+    with open(PASTA / "resultados.csv", "w", newline="", encoding="utf-8-sig") as f:
+        campos = (["id", "tipo", "texto", "ms"] + list(registros[0]["resumo"]) + ["caminho", "prioridade", "motivo"]
+                  + ["gab_categoria", "gab_urgente", "gab_complexidade"])
+        w = csv.DictWriter(f, fieldnames=campos, delimiter=";")
+        w.writeheader()
+        for reg in registros:
+            g = reg["gabarito"]
+            w.writerow({"id": reg["id"], "tipo": reg["tipo"], "texto": reg["texto"], "ms": reg["ms"], **reg["resumo"],
+                        **reg["decisao"],
+                        "gab_categoria": g["categoria"], "gab_urgente": g["urgente"], "gab_complexidade": g["complexidade"]})
+
+    # ---------- tabela no terminal ----------
+    amb = saida["ambiente"]
+    print(f"\nLaya {amb['laya']} | modelo {MODELO} | perguntas {amb['versao_perguntas']} | política {amb['versao_politica']}")
+    print(f"Gabarito: {amb['gabarito']}\n")
+    print(f"{'#':>2}  {'categoria':<18}{'p':>5}{'margem':>8}  {'urg(noul)':>9}  {'urg(choice)':<13}{'complex.':<10}{'conf':>5}{'ms':>6}  caminho")
+    acertos = {"categoria": 0, "urgente": 0, "complexidade": 0}
     for reg in registros:
-        g = reg["gabarito"]
-        w.writerow({"id": reg["id"], "tipo": reg["tipo"], "texto": reg["texto"], "ms": reg["ms"], **reg["resumo"],
-                    **reg["decisao"],
-                    "gab_categoria": g["categoria"], "gab_urgente": g["urgente"], "gab_complexidade": g["complexidade"]})
+        s, g = reg["resumo"], reg["gabarito"]
+        ok_cat = s["categoria"] == g["categoria"]
+        ok_urg = isinstance(s["urgente_noul"], (int, float)) and (s["urgente_noul"] >= 0.5) == g["urgente"]
+        ok_cpx = nivel(s["complexidade"]) == NIVEIS[g["complexidade"]]
+        acertos["categoria"] += ok_cat; acertos["urgente"] += ok_urg; acertos["complexidade"] += ok_cpx
+        marca = lambda ok: "✓" if ok else "✗"
+        print(f"{reg['id']:>2}  {str(s['categoria']):<16}{marca(ok_cat)} {s['prob_categoria'] or 0:>5.2f}{s['margem_top2'] or 0:>8.2f}  "
+              f"{s['urgente_noul'] or 0:>7.2f} {marca(ok_urg)}  {str(s['urgente_choice']):<13}"
+              f"{nivel(s['complexidade']):<8}{marca(ok_cpx)} {s['conf_categoria'] or 0:>5.2f}{reg['ms']:>6}  {reg['decisao']['caminho']} ({reg['decisao']['prioridade']})")
+    n = len(registros)
+    print(f"\nAcertos contra o seu gabarito: categoria {acertos['categoria']}/{n} · "
+          f"urgência {acertos['urgente']}/{n} · complexidade {acertos['complexidade']}/{n}")
+    if amb["gabarito"].startswith("Thiago"):
+        conc = {c: sum(reg["gabarito"][c] == reg["gabarito_claude"][c] for reg in registros) for c in ("categoria", "urgente", "complexidade")}
+        print(f"Concordância entre os anotadores (Thiago x Claude): categoria {conc['categoria']}/{n} · "
+              f"urgência {conc['urgente']}/{n} · complexidade {conc['complexidade']}/{n}")
+    print("\nCaminhos e motivos:")
+    for reg in registros:
+        print(f"  {reg['id']:>2}. {reg['decisao']['caminho']:<11} {reg['decisao']['motivo']}")
+    s0, s1 = registros[0]["resumo"], saida["extra_state_com_contexto"]["resumo"]
+    print(f"Dúvida 1 sem contexto: urgência {s0['urgente_noul']} | com 'vence hoje' no state: {s1['urgente_noul']}")
+    print("\nArquivos gravados: resultados.json e resultados.csv")
 
-# ---------- tabela no terminal ----------
-amb = saida["ambiente"]
-print(f"\nLaya {amb['laya']} | modelo {MODELO} | perguntas {amb['versao_perguntas']} | política {amb['versao_politica']}")
-print(f"Gabarito: {amb['gabarito']}\n")
-print(f"{'#':>2}  {'categoria':<18}{'p':>5}{'margem':>8}  {'urg(noul)':>9}  {'urg(choice)':<13}{'complex.':<10}{'conf':>5}{'ms':>6}  caminho")
-acertos = {"categoria": 0, "urgente": 0, "complexidade": 0}
-for reg in registros:
-    s, g = reg["resumo"], reg["gabarito"]
-    ok_cat = s["categoria"] == g["categoria"]
-    ok_urg = isinstance(s["urgente_noul"], (int, float)) and (s["urgente_noul"] >= 0.5) == g["urgente"]
-    ok_cpx = nivel(s["complexidade"]) == NIVEIS[g["complexidade"]]
-    acertos["categoria"] += ok_cat; acertos["urgente"] += ok_urg; acertos["complexidade"] += ok_cpx
-    marca = lambda ok: "✓" if ok else "✗"
-    print(f"{reg['id']:>2}  {str(s['categoria']):<16}{marca(ok_cat)} {s['prob_categoria'] or 0:>5.2f}{s['margem_top2'] or 0:>8.2f}  "
-          f"{s['urgente_noul'] or 0:>7.2f} {marca(ok_urg)}  {str(s['urgente_choice']):<13}"
-          f"{nivel(s['complexidade']):<8}{marca(ok_cpx)} {s['conf_categoria'] or 0:>5.2f}{reg['ms']:>6}  {reg['decisao']['caminho']} ({reg['decisao']['prioridade']})")
-n = len(registros)
-print(f"\nAcertos contra o seu gabarito: categoria {acertos['categoria']}/{n} · "
-      f"urgência {acertos['urgente']}/{n} · complexidade {acertos['complexidade']}/{n}")
-if amb["gabarito"].startswith("Thiago"):
-    conc = {c: sum(reg["gabarito"][c] == reg["gabarito_claude"][c] for reg in registros) for c in ("categoria", "urgente", "complexidade")}
-    print(f"Concordância entre os anotadores (Thiago x Claude): categoria {conc['categoria']}/{n} · "
-          f"urgência {conc['urgente']}/{n} · complexidade {conc['complexidade']}/{n}")
-print("\nCaminhos e motivos:")
-for reg in registros:
-    print(f"  {reg['id']:>2}. {reg['decisao']['caminho']:<11} {reg['decisao']['motivo']}")
-s0, s1 = registros[0]["resumo"], saida["extra_state_com_contexto"]["resumo"]
-print(f"Dúvida 1 sem contexto: urgência {s0['urgente_noul']} | com 'vence hoje' no state: {s1['urgente_noul']}")
-print("\nArquivos gravados: resultados.json e resultados.csv")
+
+if __name__ == "__main__":
+    main()
