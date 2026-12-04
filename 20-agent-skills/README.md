@@ -272,4 +272,4 @@ O time quer que todo pedido ao Copilot seja respondido em português, e também 
 
 ---
 
-[← 19 · Agents no Copilot](../19-copilot-modo-agente/) · [Índice da trilha](../)
+[← 19 · Agents no Copilot](../19-copilot-modo-agente/) · [Índice da trilha](../) · [21 · IA no dia a dia →](../21-ia-no-dia-a-dia/)
