@@ -4,7 +4,7 @@ Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, co
 
 ## Mapa da trilha
 
-![Mapa da trilha: vinte e uma atividades em seis blocos](mapa-da-trilha.png)
+![Mapa da trilha: vinte e duas atividades em seis blocos](mapa-da-trilha.png)
 
 ## Atividades
 
@@ -31,6 +31,7 @@ Entregas das atividades da trilha AI Academy: fundamentos de desenvolvimento, co
 | 19 | Agents no Copilot (modo agente) | [Ver entrega](19-copilot-modo-agente/) | Concluída |
 | 20 | Agent Skills | [Ver entrega](20-agent-skills/) | Concluída |
 | 21 | IA e produtividade no dia a dia | [Ver entrega](21-ia-no-dia-a-dia/) | Concluída |
+| 22 | Otimização de tokens com Headroom | [Ver entrega](22-otimizacao-de-tokens-com-headroom/) | Concluída |
 
 ## Organização
 

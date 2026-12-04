@@ -193,4 +193,4 @@ Você explicou ao Copilot pela terceira vez como estruturar o README das ativida
 
 ---
 
-[← 20 · Agent Skills](../20-agent-skills/) · [Índice da trilha](../)
+[← 20 · Agent Skills](../20-agent-skills/) · [Índice da trilha](../) · [22 · Otimização de tokens →](../22-otimizacao-de-tokens-com-headroom/)
