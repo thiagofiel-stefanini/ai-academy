@@ -2,3 +2,11 @@
 Thumbs.db
 desktop.ini
 .vscode/
+
+# Ambientes virtuais e segredos
+.venv/
+.env
+
+# Caches do Python
+__pycache__/
+.pytest_cache/
