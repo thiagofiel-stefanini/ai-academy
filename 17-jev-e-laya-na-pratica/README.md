@@ -75,7 +75,9 @@ Todos os arquivos estão nesta pasta:
 | `gabarito_thiago.json` | O meu gabarito, marcado às cegas (o oficial) |
 | `politica_de_decisao.json` | Os limites de incerteza e o caminho para cada situação |
 | `teste_rapido.py` | Teste de fumaça com uma mensagem, para conferir a instalação e o formato da resposta |
-| `classificar.py` | Roda as 10 dúvidas, aplica a política, mede os acertos e grava os resultados |
+| `classificar.py` | Roda as 10 dúvidas, aplica a política, mede os acertos e grava os resultados. A lógica de decisão fica em funções no topo e o experimento em `main()` |
+| `test_classificar.py` | Testes com pytest da política de decisão (caminho, prioridade e rótulo de complexidade), sem precisar do Laya nem do modelo |
+| `requirements.txt` | Versões fixadas das dependências (`laya==0.5.10` e `pytest==9.2.0`), para reproduzir o experimento |
 | `resultados.json` · `resultados.csv` | A resposta completa do Laya para cada dúvida (nada descartado) e o resumo em tabela |
 
 **Como reproduzir** (Git Bash no Windows; o ambiente virtual fica fora do repositório):
@@ -83,9 +85,10 @@ Todos os arquivos estão nesta pasta:
 ```bash
 python -m venv "$HOME/laya-env"
 source "$HOME/laya-env/Scripts/activate"
-pip install laya
+pip install -r requirements.txt
 python teste_rapido.py      # 1 mensagem; na primeira vez baixa o modelo (cerca de 680 MB)
 python classificar.py       # as 10 dúvidas, a política e os acertos
+python -m pytest            # testes da política de decisão (rápidos, não carregam o modelo)
 ```
 
 **As perguntas tipadas:**
